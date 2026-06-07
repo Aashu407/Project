@@ -1,0 +1,81 @@
+{% set hide_layout_parts = True %}
+{% extends "master.html" %}
+{% block title%} my tickets {%endblock%}
+{% block content %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="View and manage your support tickets on Ashwanika Mobility.">
+<meta name="keywords" content="support, tickets, help, Ashwanika Mobility, dashboard, user">
+<title>My Support Tickets - Ashwanika Mobility</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="user-dashboard-body">
+<div class="dashboard-container">
+<aside class="dashboard-sidebar">
+<div class="user-info">
+<div class="user-avatar"><i class="fas fa-user"></i></div>
+<div class="user-name">{{user.fullName}}</div>
+<div class="user-email">{{user.email}}</div>
+</div>
+<ul class="nav-list">
+<li class="nav-item" data-page="home"><a href="/"><i class="fas fa-home"></i> Home</a></li>
+<li class="nav-item"><a href="{{ url_for('checkdashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+<li class="nav-item"><a href="{{ url_for('mybookings') }}"><i class="fas fa-book"></i> My Bookings</a></li>
+<li class="nav-item"><a href="{{ url_for('my_payments') }}"><i class="fas fa-credit-card"></i> My Payments</a></li>
+<li class="nav-item"><a href="{{ url_for('profilesettings') }}"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+<li class="nav-item"><a href="{{ url_for('payments') }}"><i class="fas fa-credit-card"></i> Payment Methods</a></li>
+<li class="nav-item"><a href="{{ url_for('notifications') }}"><i class="fas fa-bell"></i> Notifications</a></li>
+<li class="nav-item active"><a href="{{ url_for('helpsupport') }}"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+<li class="nav-item"><a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+</ul>
+</aside>
+
+    <main class="dashboard-content">
+        <header class="dashboard-header">
+            Welcome back, {{user.fullName}}!
+        </header>
+
+        <h1 class="dashboard-content-title">My Support Tickets</h1>
+
+        <div class="aw-main-content-wrapper">
+            <div class="aw-section-content">
+                {% if tickets %}
+                    <div class="grid grid-cols-1 gap-4">
+                        {% for ticket in tickets %}
+                            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="text-lg font-semibold text-gray-800">{{ ticket.subject }}</h3>
+                                    <span class="px-2 py-1 rounded-full text-xs font-semibold
+                                        {% if ticket.status == 'Open' %}bg-red-100 text-red-800{% else %}bg-green-100 text-green-800{% endif %}">
+                                        {{ ticket.status }}
+                                    </span>
+                                </div>
+                                <p class="text-sm text-gray-500 mb-4">Submitted: {{ ticket.timestamp.strftime('%B %d, %Y %H:%M') }}</p>
+                                <p class="text-gray-700">{{ ticket.message }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center text-gray-500">
+                        <p>You have not submitted any support tickets yet.</p>
+                        <p class="mt-2">
+                            <a href="{{ url_for('helpsupport') }}" class="text-blue-500 hover:text-blue-700 font-medium">Submit a new ticket</a>
+                        </p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+{% set hide_layout_parts = True %}
+{% extends "master.html" %}
+{% block title%} notifications {%endblock%}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View your notifications, recent activities, and important updates on Ashwanika Mobility.">
+    <meta name="keywords" content="notifications, updates, bookings, Ashwanika Mobility, dashboard, user, activities">
+    <title>Notifications - Ashwanika Mobility</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="user-dashboard-body">
+    <div class="dashboard-container">
+        <aside class="dashboard-sidebar">
+            <div class="user-info">
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+                <div class="user-name">{{user.fullName}}</div>
+                <div class="user-email">{{user.email}}</div>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item" data-page="home"><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item"><a href="userdashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li class="nav-item"><a href="my-bookings"><i class="fas fa-book"></i> My Bookings</a></li>
+                <li class="nav-item"><a href="{{ url_for('my_payments') }}"><i class="fas fa-credit-card"></i> My Payments</a></li>
+                <li class="nav-item"><a href="profile-settings"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+                <li class="nav-item"><a href="payment-methods"><i class="fas fa-credit-card"></i> Payment Methods</a></li>
+                <li class="nav-item active"><a href="notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li class="nav-item"><a href="help-support"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+                <li class="nav-item"><a href="{{url_for('logout')}}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-content">
+            <header class="dashboard-header">
+                Welcome back, {{user.fullName}}!
+            </header>
+
+            <h1 class="dashboard-content-title">Notifications</h1>
+
+            <div class="aw-main-content-wrapper">
+                <div class="aw-section-content">
+                    <p class="mb-4">Here's a summary of your recent activities and important updates.</p>
+
+                    <ul class="notification-list">
+                        {% if notifications %}
+                            {% for notification in notifications %}
+                                <li class="notification-item {{ 'read' if notification.is_read else 'unread' }}">
+                                <div class="icon">
+                                    {% if 'confirm' in notification.message|lower or 'success' in notification.message|lower %}
+                                    <i class="fas fa-check-circle"></i>
+                                    {% elif 'offer' in notification.message|lower or 'discount' in notification.message|lower %}
+                                    <i class="fas fa-tag"></i>
+                                    {% else %}
+                                    <i class="fas fa-bell"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="content">
+                                    <p>{{ notification.message }}</p>
+                                    <div class="timestamp">{{ notification.timestamp.strftime('%B %d, %Y at %I:%M %p') }}</div>
+                                </div>
+                                </li>
+                            {% endfor %}
+                        {% else %}
+                            <li class="p-4 bg-gray-100 rounded-lg text-center text-gray-500">No new notifications.</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+
+{% endblock %}

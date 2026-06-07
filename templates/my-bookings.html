@@ -1,0 +1,105 @@
+{% set hide_layout_parts = True %}
+{% extends "master.html" %}
+{% block title%} my bookings {%endblock%}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View and manage your bookings at Ashwanika Mobility. Check booking status, details, and actions.">
+    <meta name="keywords" content="bookings, vehicle rental, Ashwanika Mobility, dashboard, car, motorbike, SUV, sedan">
+    <title>My Bookings - Ashwanika Mobility</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="user-dashboard-body">
+    <div class="dashboard-container">
+        <aside class="dashboard-sidebar">
+            <div class="user-info">
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+                <div class="user-name">{{user.fullName}}</div>
+                <div class="user-email">{{user.email}}</div>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item" data-page="home"><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item active"><a href="userdashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li class="nav-item"><a href="my-bookings"><i class="fas fa-book"></i> My Bookings</a></li>
+                <li class="nav-item"><a href="{{ url_for('my_payments') }}"><i class="fas fa-credit-card"></i> My Payments</a></li>
+                <li class="nav-item"><a href="profile-settings"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+                <li class="nav-item"><a href="payment-methods"><i class="fas fa-credit-card"></i> Payment Methods</a></li>
+                <li class="nav-item"><a href="notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li class="nav-item"><a href="help-support"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+                <li class="nav-item"><a href="{{ url_for('logout')}}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-content">
+            <header class="dashboard-header">
+                Welcome back, {{user.fullName}}!
+            </header>
+            <h1 class="dashboard-content-title">My Bookings</h1>
+            <div class="dashboard-table-container"> 
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>BOOKING ID</th>
+                            <th>VEHICLE</th>
+                            <th>PICK-UP DATE</th>
+                            <th>DROP-OFF DATE</th>
+                            <th>STATUS</th>
+                            <th>AMOUNT</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td>{{ booking.id }}</td>
+                            <td>{{ booking.vehiclemodel }} ({{ booking.vehiclecategory }})</td>
+                            <td>{{ booking.pickupdate.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ booking.dropoffdate.strftime('%Y-%m-%d') }}</td>
+                            <td>
+                                {% if booking.status == 'Cancelled' %}
+                                    <span class="status-badge cancelled">{{ booking.status }}</span>
+                                {% elif booking.pickupdate > current_date %}
+                                    <span class="status-badge upcoming">Upcoming</span>
+                                {% elif booking.dropoffdate < current_date %}
+                                    <span class="status-badge completed">Completed</span>
+                                {% else %}
+                                    <span class="status-badge active">Active</span>
+                                {% endif %}
+                            </td>
+                            <td>NPR {{booking.total_cost}}</td>
+                            <td>
+                                <div class="action-buttons flex space-x-2">
+                                    <a href="{{ url_for('view_booking_details', booking_id=booking.id) }}" class="aw-action-btn aw-action-view" title="View Details">
+                                        View 
+                                    </a>
+                                    {% if booking.pickupdate > current_date and booking.status!='Cancelled'%}
+                                        <a href="{{ url_for('edit_booking', booking_id=booking.id) }}" class="aw-action-btn aw-action-modify" title="Edit Booking">
+                                            Edit  
+                                        </a>
+                                        <form action="{{ url_for('cancel_booking', booking_id=booking.id) }}" method="post" onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+                                            <button type="submit" class="aw-action-btn aw-action-cancel" title="Cancel Booking">
+                                                Cancel
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="7" class="no-bookings">No bookings found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </body>
+    </html>
+    {% endblock %}

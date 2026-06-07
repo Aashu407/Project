@@ -1,0 +1,130 @@
+{% extends "my-bookings.html"%}
+{% block title %}View Booking{% endblock title %}
+{% block content %}
+<style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    max-width: 600px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 15px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: #34495e;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    border-left: 4px solid #3498db;
+    padding-left: 10px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    background-color: #f9f9f9;
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+strong {
+    color: #2c3e50;
+    min-width: 150px;
+    display: inline-block;
+}
+
+a {
+    display: inline-block;
+    margin-top: 25px;
+    text-decoration: none;
+    border-radius: solid black;
+    color: dodgerblue;
+    font-weight: bold;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+a:hover {
+    color: #2980b9;
+    transform: translateX(5px);
+}
+
+/* Enhancements for better mobile view */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+}
+
+</style>
+<div class="container mt-5">
+    <h2>Booking Details for ID: {{ booking.id }}</h2>
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Booking Information</h5>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><strong>Full Name:</strong> {{ booking.fullName }}</li>
+                <li class="list-group-item"><strong>Contact Number:</strong> {{ booking.phoneno }}</li>
+                <li class="list-group-item"><strong>Vehicle:</strong> {{ booking.vehiclecategory }} - {{ booking.vehiclemodel }}</li>
+                <li class="list-group-item"><strong>Pickup Date:</strong> {{ booking.pickupdate.strftime('%Y-%m-%d') }}</li>
+                <li class="list-group-item"><strong>Drop-off Date:</strong> {{ booking.dropoffdate.strftime('%Y-%m-%d') }}</li>
+                <li class="list-group-item"><strong>Pickup Time:</strong> {{ booking.pickuptime.strftime('%I:%M %p') if booking.pickuptime else 'Not specified' }}</li>
+                <li class="list-group-item"><strong>Drop-off Time:</strong> {{ booking.dropofftime.strftime('%I:%M %p') if booking.dropofftime else 'Not specified' }}</li>
+                <li class="list-group-item"><strong>Place:</strong> {{ booking.place }}</li>
+                <li class="list-group-item"><strong>With Driver:</strong> {{ 'Yes' if booking.with_driver else 'No' }}</li>
+                <li class="list-group-item"><strong>License No:</strong> {{ booking.licenseno if booking.licenseno else 'N/A' }}</li>
+                <li class="list-group-item"><strong>Payment Method:</strong> {{ booking.paymentmethod }}</li>
+                <li class="list-group-item"><strong>Additional Notes:</strong> {{ booking.Additionalnotes if booking.Additionalnotes else 'None' }}</li>
+                <li class="list-group-item"><strong>Total Cost:</strong> Rs. {{ booking.total_cost }}</li>
+            </ul>
+        </div>
+    </div>
+    <a href="{{ url_for('mybookings') }}" class="btn">Back to My Bookings</a>
+</div>
+{% endblock content %}

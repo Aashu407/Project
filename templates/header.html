@@ -1,0 +1,53 @@
+    <div class="header">
+        <a href="/" class="logo">
+            <img class="image" src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" height="auto" width="auto">
+            Ashwanika Mobility
+        </a>
+        
+        <div class="menu-toggle" id="menuToggle">
+            <ion-icon name="menu-outline"></ion-icon>
+        </div>
+
+        <div class="header-right" id="mobileSidebar">
+            <a href="/">
+                <span class="icon"><ion-icon name="home-outline"></ion-icon></span>
+                <span class="text">Home</span>
+            </a>
+            
+            <a href="{{ url_for('vehicles')}}">
+                <span class="icon"><ion-icon name="car-outline"></ion-icon></span>
+                <span class="text">Vehicles</span>
+            </a>
+            
+            <a href="services">
+                <span class="icon"><ion-icon name="build-outline"></ion-icon></span>
+                <span class="text">Services</span>
+            </a>
+            
+            <a href="contact">
+                <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+                <span class="text">Contact</span>
+            </a>
+            
+            <a href="about">
+                <span class="icon"><ion-icon name="information-circle-outline"></ion-icon></span>
+                <span class="text">About</span>
+            </a>
+
+            {% if user %}
+                <a href="userdashboard">
+                    <span class="icon"><ion-icon name="person-circle-outline"></ion-icon></span>
+                    <span class="text"> Dashboard</span>
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}"> 
+                    <span class="icon"> <ion-icon name="person-outline"></ion-icon></span> 
+                    <span class="text"> Login </span> 
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="overlay" id="sidebarOverlay"></div>
+
+    

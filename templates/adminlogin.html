@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Dashboard for managing the application.">
+    <meta name="keywords" content="admin, dashboard, management, login">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admincss.css')}}"> 
+</head>
+<body>
+    <div class="admin-login-body">
+        <div class="admin-login-items"> 
+        <!-- Main App Container -->
+            <div id="app-container">
+            <!-- Login Form Section -->
+                <div id="admin-login-section">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                        <ul class="flashes">
+                            {% for category, message in messages %}
+                            <li class="{{ category }}">{{ message }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    {% endwith %}
+                    <div>
+                        <h1 class="h1">Admin Dashboard</h1>  
+                    </div>
+                    <form action="" method="post" class="adminform-login">
+                        <h1>Login</h1>
+                        <div id="admin-login-message" class="admin-error-message" ></div>
+                        <div class="adminlogin-input">
+                            <input id="username-input"name="Account" type="text" placeholder="Account" required>
+                            <i class="fas fa-user"></i>
+                        </div>
+
+                        <div class="adminlogin-input">
+                            <input id="password-input" name="Key" type="password" placeholder="Key" required>
+                            <i class="bx bx-lock-alt"></i>
+                            <i id="toggleKey" class="fas fa-eye eye-icon active bx bxs-lock-alt"></i>
+                        </div>
+
+                        <div class="admin-login-remember">
+                            <label>
+                                <input type="checkbox">
+                                Remember me
+                            </label>
+                        </div>
+
+                        <div>
+                            <a href="admindashboard"> <button id="login-button" type="submit" class="btwn">Login</button></a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/adminscript.js') }}"></script>
+</body>
+</html>

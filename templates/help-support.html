@@ -1,0 +1,107 @@
+{% set hide_layout_parts = True %}
+{% extends "master.html" %}
+{% block title%} help and support {%endblock%}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find answers to frequently asked questions and contact support for Ashwanika Mobility.">
+    <meta name="keywords" content="help, support, Ashwanika Mobility, FAQ, contact, booking, payment, rental">
+    <title>Help & Support - Ashwanika Mobility</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="user-dashboard-body">
+    <div class="dashboard-container">
+        <aside class="dashboard-sidebar">
+            <div class="user-info">
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+                <div class="user-name">{{user.fullName}}</div>
+                <div class="user-email">{{user.email}}</div>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item" data-page="home"><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item"><a href="userdashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li class="nav-item"><a href="my-bookings"><i class="fas fa-book"></i> My Bookings</a></li>
+                <li class="nav-item"><a href="{{ url_for('my_payments') }}"><i class="fas fa-credit-card"></i> My Payments</a></li>
+                <li class="nav-item"><a href="profile-settings"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+                <li class="nav-item"><a href="payment-methods"><i class="fas fa-credit-card"></i> Payment Methods</a></li>
+                <li class="nav-item"><a href="notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li class="nav-item active"><a href="help-support"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+                <li class="nav-item"><a href="{{url_for('logout')}}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-content">
+        <header class="dashboard-header">
+            Welcome back, {{user.fullName}}!
+        </header>
+
+        <h1 class="dashboard-content-title">Help & Support</h1>
+
+        <div class="aw-main-content-wrapper">
+            <div class="aw-section-content">
+                <p class="mb-4">Here you can find answers to frequently asked questions and ways to contact our support team.</p>
+
+                <h2 class="text-xl font-semibold mb-4 text-gray-800">Frequently Asked Questions</h2>
+
+                <div class="help-section-item">
+                    <h3>How do I book a vehicle?</h3>
+                    <p>You can book a vehicle by navigating to the "Book a Vehicle" section from your dashboard, selecting your desired vehicle type, pickup/drop-off dates, and confirming the booking details.</p>
+                </div>
+
+                <div class="help-section-item">
+                    <h3>What payment methods are accepted?</h3>
+                    <p>We currently accept Visa, MasterCard, and American Express cards. We are working to integrate local payment options like eSewa and Khalti soon.</p>
+                </div>
+
+                <div class="help-section-item">
+                    <h3>Can I modify or cancel a booking?</h3>
+                    <p>Yes, you can modify or cancel your bookings up to 24 hours before the scheduled pick-up time through the "My Bookings" section. Fees may apply for late cancellations.</p>
+                </div>
+
+                <div class="help-section-item">
+                    <h3>What should I do if I encounter an issue during my rental?</h3>
+                    <p>For immediate assistance, please contact our 24/7 support line at +977-98XXXXXXXX. You can also send us a message through the contact form below.</p>
+                </div>
+
+                <h2 class="text-xl font-semibold mb-4 text-gray-800 mt-8">Contact Support</h2>
+                <p class="mb-6">Couldn't find what you were looking for? Send us a message and we'll get back to you as soon as possible.</p>
+
+                <form id="contact-support-form" class="bg-white p-6 rounded-lg shadow-md" method="post" action="/help-support">
+                    <div class="aw-form-group">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name" name="name" value="{{ user.fullName }}" readonly>
+                    </div>
+                    <div class="aw-form-group">
+                        <label for="contact-email">Your Email</label>
+                        <input type="email" id="contact-email" name="email" value="{{ user.email }}" readonly>
+                    </div>
+                    <div class="aw-form-group">
+                        <label for="contact-subject">Subject</label>
+                        <input type="text" id="contact-subject" name="subject" required placeholder="e.g., Booking Issue / Payment Query">
+                    </div>
+                    <div class="aw-form-group">
+                        <label for="contact-message">Your Message</label>
+                        <textarea id="contact-message" name="message" rows="5" required placeholder="Describe your issue or question..."></textarea>
+                    </div>
+
+                    <div class="aw-form-actions justify-end">
+                        <button type="reset" class="aw-btn aw-btn-secondary"><i class="fas fa-redo-alt mr-2"></i> Reset</button>
+                        <button type="submit" class="aw-btn aw-btn-primary"><i class="fas fa-paper-plane mr-2"></i> Send Message</button>
+                    </div>
+                </form>
+                
+                <a href="{{ url_for('my_tickets') }}" class="inline-block mt-6 text-blue-500 hover:text-blue-700 font-medium">View My Support Tickets <i class="fas fa-arrow-right ml-2"></i></a>
+            </div>
+        </div>
+    </main>
+    </div>
+    
+</body>
+</html>
+
+{% endblock %}

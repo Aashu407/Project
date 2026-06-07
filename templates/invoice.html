@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Check payment details, and invoices.">
+    <meta name="keywords" content="Invoice">
+    <title>Invoice - Ashwanika Mobility</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 30px;
+            background-color: #eef2f7;
+            color: #333;
+            line-height: 1.6;
+        }
+        .invoice-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 40px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+            border: 3px solid #007bff;
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #007bff;
+        }
+        .header h1 {
+            color: #007bff;
+            margin: 0;
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .header h2 {
+            color: orange;
+            font-size: 28px;
+            font-weight: 650;
+            margin-top: 5px;
+        }
+        .section-title {
+            font-size: 20px;
+            color: #007bff;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .invoice-details, .cost-summary {
+            margin-bottom: 30px;
+        }
+        .invoice-details p, .cost-summary p {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px dashed #f0f0f0;
+        }
+        .invoice-details p strong, .cost-summary p strong {
+            color: #555;
+            flex-basis: 40%;
+        }
+        .invoice-details p span, .cost-summary p span {
+            text-align: right;
+            flex-basis: 55%;
+        }
+        .cost-summary {
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .cost-summary p.total {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #dc3545;
+            border-top: 2px solid #007bff;
+            padding-top: 15px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .cost-summary p.total strong {
+            font-size: 1em;
+            color: #333;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.95em;
+            color: #777;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer p {
+            margin: 5px 0;
+        }
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 20px auto;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .back-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <div class="header">
+            <h1>Ashwanika Mobility</h1>
+            <h2>Invoice</h2>
+        </div>
+        
+        <div class="invoice-details">
+            <h3 class="section-title">Booking Details</h3>
+            <p><strong>Invoice Date:</strong> <span>{{ payment.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</span></p>
+            <p><strong>User ID:</strong> <span>{{ user.id }}</span></p>
+            <p><strong>Booking ID:</strong> <span>{{ booking.id }}</span></p>
+            <p><strong>Full Name:</strong> <span>{{ user.fullName }}</span></p>
+            <p><strong>Pickup Date:</strong> <span>{{ booking.pickupdate.strftime('%Y-%m-%d') }}</span></p>
+            <p><strong>Drop-off Date:</strong> <span>{{ booking.dropoffdate.strftime('%Y-%m-%d') }}</span></p>
+            <p><strong>Pickup Time:</strong> <span>{{ booking.pickuptime.strftime('%H:%M') if booking.pickuptime else 'N/A' }}</span></p>
+            <p><strong>Drop-off Time:</strong> <span>{{ booking.dropofftime.strftime('%H:%M') if booking.dropofftime else 'N/A' }}</span></p>
+        </div>
+
+        <div class="cost-summary">
+            <h3 class="section-title">Cost Breakdown</h3>
+            <p><strong>Vehicle Cost:</strong> <span>NPR {{ booking.vehicle_cost }}</span></p>
+            <p><strong>Driver Cost:</strong> <span>NPR {{ booking.driver_cost or 0 }}</span></p>
+
+            <p class="total"><strong>Total Cost:</strong> <span>NPR {{ booking.total_cost }}</span></p>
+        </div>
+
+        <div class="footer">
+            <p>Thank you for choosing Ashwanika Mobility.</p>
+            <p>For any queries, please contact our support team at support@ashwanikamobility.com</p>
+        </div>
+    </div>
+    <a href="{{ url_for('my_payments') }}" class="back-button">Go Back to My Payments</a>
+
+</body>
+</html>

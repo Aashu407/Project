@@ -1,0 +1,415 @@
+
+{% extends "master.html" %}
+{% block title %} register {% endblock title %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Register</title>
+    <meta name="description" content="Register for an account to access our services.">
+    <meta name="keywords" content="register, account, sign up, user, form">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      /* This is the crucial CSS to make the warnings visible */
+      .error-message {
+        display: none;
+        color: #d9534f;
+        font-size: 0.8em;
+        margin-top: 5px;
+      }
+
+      .error-message.display-error {
+        display: block;
+      }
+
+      .input input.error-input {
+        border: 1px solid #d9534f;
+      }
+    </style>
+  </head>
+  <body class="register-body">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash-message {{ category }}">
+          {% if category == 'success' %}
+            <i class="fas fa-check-circle"></i>
+          {% elif category == 'error' %}
+            <i class="fas fa-exclamation-triangle"></i>
+          {% endif %}
+          <span>{{ message }}</span>
+          <button type="button" class="flash-close" onclick="this.parentElement.style.display='none';"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <div class="body">
+      <div class="items">
+        <form action="/register" id="registerForm" method="post">
+          <h1> Register </h1>
+          <div class="input">
+            <input type="text" id="fullName" name="fullName" placeholder="* Full Name" required>
+            <i class="fas fa-user"></i>
+          </div>
+          <span class="error-message" id="fullNameError"></span>
+
+          <div class="input">
+            <input type="text" id="userName" name="username" placeholder="* User Name" required>
+            <i class="fas fa-user"></i>
+          </div>
+          <span class="error-message" id="userNameError"></span>
+
+          <div class="input">
+            <input type="tel" id="phoneNumber" name="phone" placeholder="* Phone Number" required>
+            <i class="fas fa-phone"></i>
+          </div>
+          <span class="error-message" id="phoneNumberError"></span>
+
+          <div class="input">
+            <input type="text" id="licenseNo" name="licenseno" placeholder="* License No">
+            <i class="fas fa-id-card"></i>
+          </div>
+          <span class="error-message" id="licenseNoError"></span>
+
+          <div class="input">
+            <input type="email" id="emailAddress" name="email" placeholder="* Email Address" required>
+            <i class="fas fa-envelope"></i>
+          </div>
+          <span class="error-message" id="emailAddressError"></span>
+
+          <div class="input">
+            <input type="password" id="password" name="password" placeholder="* Password" required >
+            <i class="bx bxs-lock-alt"></i>
+            <i class="fas fa-eye eye-icon" id="togglepassword"></i>
+          </div>
+          <span class="error-message" id="passwordError"></span>
+
+          <div class="input">
+            <input type="password" id="confirmPassword" placeholder="* Confirm Password" required>
+            <i class="bx bxs-lock-alt"></i>
+            <i class="fas fa-eye eye-icon" id="toggleConfirmPassword"></i>
+          </div>
+          <span class="error-message" id="confirmPasswordError"></span>
+
+          <div class="input-checkbox">
+            <input type="checkbox" id="policy" required>
+            <label for="policy">I agree to the <a href="{{url_for('terms')}}" class="home-terms"> Terms and Conditions</a></label>
+          </div>
+          <span class="error-message" id="policyError"></span>
+
+          <div class="input-buttons"> <button type="submit" class="create" >Create Account</button>
+            <button class="cancel"> <a href="{{ url_for('register') }}" class="cancel-button"> Cancel</a></button>
+          </div>
+
+          <div >
+            <a href="{{ url_for('login') }}" class="back-link"> ← Back to Login</a>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script>
+      
+document.addEventListener('DOMContentLoaded', function() {
+    // Get form and input elements
+    const registerForm = document.getElementById('registerForm');
+    const registerFullNameInput = document.getElementById('fullName');
+    const userNameInput = document.getElementById('userName');
+    const phoneNumberInput = document.getElementById('phoneNumber');
+    const licenseNoInput = document.getElementById('licenseNo');
+    const emailAddressInput = document.getElementById('emailAddress');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const policyCheckbox = document.getElementById('policy');
+
+    // Get error message elements
+    const fullNameError = document.getElementById('fullNameError');
+    const userNameError = document.getElementById('userNameError');
+    const phoneNumberError = document.getElementById('phoneNumberError');
+    const licenseNoError = document.getElementById('licenseNoError');
+    const emailAddressError = document.getElementById('emailAddressError');
+    const passwordError = document.getElementById('passwordError');
+    const confirmPasswordError = document.getElementById('confirmPasswordError');
+    const policyError = document.getElementById('policyError');
+
+    // --- Sanitization Function ---
+    function sanitizeInput(inputString) {
+        // Use DOMParser for robust HTML sanitization
+        const doc = new DOMParser().parseFromString(inputString, 'text/html');
+        return doc.body.textContent;
+    }
+
+    // --- Validation Functions ---
+    function validateField(inputElement, errorElement, validationFn) {
+        const isValid = validationFn(inputElement.value.trim());
+        if (!isValid) {
+            inputElement.classList.add('error-input');
+            errorElement.textContent = validationFn.errorMessage;
+            errorElement.classList.add('display-error');
+        } else {
+            inputElement.classList.remove('error-input');
+            errorElement.textContent = '';
+            errorElement.classList.remove('display-error');
+        }
+        return isValid;
+    }
+
+    // Full Name Validation
+    function isValidFullName(value) {
+        if (value === '') {
+            isValidFullName.errorMessage = 'Full Name is required.';
+            return false;
+        }
+        const pattern = /^[A-Za-z\s.'-]+$/;
+        if (!pattern.test(value)) {
+            isValidFullName.errorMessage = 'Invalid name format. Only letters, spaces, periods, apostrophes, and hyphens are allowed.';
+            return false;
+        }
+        return true;
+    }
+
+    // User Name Validation
+    function isValidUserName(value) {
+        if (value === '') {
+            isValidUserName.errorMessage = 'Username is required.';
+            return false;
+        }
+        const pattern = /^[A-Za-z0-9_.]+$/;
+        if (!pattern.test(value)) {
+            isValidUserName.errorMessage = 'Username can only contain letters, numbers, underscores, and periods.';
+            return false;
+        }
+        if (value.length < 3 || value.length > 20) {
+            isValidUserName.errorMessage = 'Username must be between 3 and 20 characters.';
+            return false;
+        }
+        return true;
+    }
+
+    // Phone Number Validation
+    function isValidPhoneNumber(value) {
+        if (value === '') {
+            isValidPhoneNumber.errorMessage = 'Phone number is required.';
+            return false;
+        }
+        const pattern = /^[0-9]{10}$/;
+        if (!pattern.test(value)) {
+            isValidPhoneNumber.errorMessage = 'Phone number must be exactly 10 digits.';
+            return false;
+        }
+        return true;
+    }
+
+    // License Number Validation
+    function isValidLicenseNo(value) {
+        if (value === '') {
+            return true;
+        }
+        else{
+            if (value.length < 8) {
+                isValidLicenseNo.errorMessage = 'License number must be at least 8 characters long.';
+                return false;
+            }
+            if (value.length > 25) {
+                isValidLicenseNo.errorMessage = 'License number cannot exceed 25 characters.';
+                return false;
+            }
+            const pattern = /^[A-Za-z0-9\s\/-]{8,25}$/;
+            if (!pattern.test(value)) {
+                isValidLicenseNo.errorMessage = 'Invalid license number format. Allowed: letters, numbers, spaces, hyphens, slashes (8-25 chars).';
+                return false;
+            }
+            return true;
+        }
+    }
+
+    // Email Address Validation
+    function isValidEmailAddress(value) {
+        if (value === '') {
+            isValidEmailAddress.errorMessage = 'Email address is required.';
+            return false;
+        }
+        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!pattern.test(value)) {
+            isValidEmailAddress.errorMessage = 'Please enter a valid email address.';
+            return false;
+        }
+        return true;
+    }
+
+    // Password Validation
+    function isValidPassword(value) {
+        if (value === '') {
+            isValidPassword.errorMessage = 'Password is required.';
+            return false;
+        }
+        if (value.length < 8) {
+            isValidPassword.errorMessage = 'Password must be at least 8 characters long.';
+            return false;
+        }
+        if (!/[A-Z]/.test(value)) {
+            isValidPassword.errorMessage = 'Password must contain at least one uppercase letter.';
+            return false;
+        }
+        if (!/[a-z]/.test(value)) {
+            isValidPassword.errorMessage = 'Password must contain at least one lowercase letter.';
+            return false;
+        }
+        if (!/[0-9]/.test(value)) {
+            isValidPassword.errorMessage = 'Password must contain at least one number.';
+            return false;
+        }
+        if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(value)) {
+            isValidPassword.errorMessage = 'Password must contain at least one special character.';
+            return false;
+        }
+        return true;
+    }
+
+    // Confirm Password Validation
+    function isValidConfirmPassword(value) {
+        if (value === '') {
+            isValidConfirmPassword.errorMessage = 'Confirm Password is required.';
+            return false;
+        }
+        if (value !== passwordInput.value) {
+            isValidConfirmPassword.errorMessage = 'Passwords do not match.';
+            return false;
+        }
+        return true;
+    }
+
+    // Terms and Conditions Checkbox Validation
+    function isPolicyChecked() {
+        if (!policyCheckbox.checked) {
+            policyError.textContent = 'You must agree to the Terms and Conditions.';
+            policyError.classList.add('display-error');
+            return false;
+        } else {
+            policyError.textContent = '';
+            policyError.classList.remove('display-error');
+            return true;
+        }
+    }
+
+    // --- Event Listeners ---
+    // The blur event listeners are crucial for checking for empty fields after a user leaves them.
+    registerFullNameInput.addEventListener('blur', function() {
+        this.value = sanitizeInput(this.value);
+        validateField(this, fullNameError, isValidFullName);
+    });
+    registerFullNameInput.addEventListener('input', function() {
+        this.value = sanitizeInput(this.value);
+        validateField(this, fullNameError, isValidFullName);
+    });
+
+    userNameInput.addEventListener('blur', function() {
+        this.value = sanitizeInput(this.value);
+        validateField(this, userNameError, isValidUserName);
+    });
+    userNameInput.addEventListener('input', function() {
+        this.value = sanitizeInput(this.value);
+        validateField(this, userNameError, isValidUserName);
+    });
+
+    phoneNumberInput.addEventListener('blur', function() {
+        this.value = sanitizeInput(this.value);
+        validateField(this, phoneNumberError, isValidPhoneNumber);
+    });
+    phoneNumberInput.addEventListener('input', function() {
+        const originalValue = this.value;
+        const filteredValue = originalValue.replace(/[^0-9]/g, '');
+        this.value = sanitizeInput(filteredValue);
+
+        if (originalValue !== filteredValue) {
+            phoneNumberError.textContent = 'Only numbers are allowed.';
+            phoneNumberError.classList.add('display-error');
+        } else {
+            validateField(this, phoneNumberError, isValidPhoneNumber);
+        }
+    });
+
+    emailAddressInput.addEventListener('blur', function() {
+        this.value = sanitizeInput(this.value);
+        validateField(this, emailAddressError, isValidEmailAddress);
+    });
+    emailAddressInput.addEventListener('input', function() {
+        this.value = sanitizeInput(this.value);
+        validateField(this, emailAddressError, isValidEmailAddress);
+    });
+      
+    licenseNoInput.addEventListener('blur', function() {
+        this.value = sanitizeInput(this.value);
+        validateField(this, licenseNoError, isValidLicenseNo);
+    });
+    licenseNoInput.addEventListener('input', function() {
+        this.value = sanitizeInput(this.value);
+        validateField(this, licenseNoError, isValidLicenseNo);
+    });
+
+    passwordInput.addEventListener('blur', () => validateField(passwordInput, passwordError, isValidPassword));
+    passwordInput.addEventListener('input', () => {
+        validateField(passwordInput, passwordError, isValidPassword);
+        if (confirmPasswordInput.value !== '') {
+            validateField(confirmPasswordInput, confirmPasswordError, isValidConfirmPassword);
+        }
+    });
+      
+    confirmPasswordInput.addEventListener('blur', () => validateField(confirmPasswordInput, confirmPasswordError, isValidConfirmPassword));
+    confirmPasswordInput.addEventListener('input', () => validateField(confirmPasswordInput, confirmPasswordError, isValidConfirmPassword));
+    
+    policyCheckbox.addEventListener('change', isPolicyChecked);
+
+    // Integrated togglePasswordVisibility function, adapted to your HTML IDs
+    document.getElementById('togglepassword').addEventListener('click', function() {
+        const passwordField = document.getElementById('password');
+        const toggleIcon = document.getElementById('togglepassword');
+
+        if (passwordField.type === 'password') {
+            passwordField.type = 'text';
+            toggleIcon.classList.remove('fa-eye');
+            toggleIcon.classList.add('fa-eye-slash');
+        } else {
+            passwordField.type = 'password';
+            toggleIcon.classList.remove('fa-eye-slash');
+            toggleIcon.classList.add('fa-eye');
+        }
+    });
+
+    // Handle confirm password toggle separately
+    document.getElementById('toggleConfirmPassword').addEventListener('click', function() {
+        const confirmPasswordField = document.getElementById('confirmPassword');
+        const toggleConfirmIcon = document.getElementById('toggleConfirmPassword');
+
+        if (confirmPasswordField.type === 'password') {
+            confirmPasswordField.type = 'text';
+            toggleConfirmIcon.classList.remove('fa-eye');
+            toggleConfirmIcon.classList.add('fa-eye-slash');
+        } else {
+            confirmPasswordField.type = 'password';
+            toggleConfirmIcon.classList.remove('fa-eye-slash');
+            toggleConfirmIcon.classList.add('fa-eye');
+        }
+    });
+
+    // --- Form Submission Validation ---
+    registerForm.addEventListener('submit', function(event) {
+        let isValid = true;
+        if (!validateField(registerFullNameInput, fullNameError, isValidFullName)) isValid = false;
+        if (!validateField(userNameInput, userNameError, isValidUserName)) isValid = false;
+        if (!validateField(phoneNumberInput, phoneNumberError, isValidPhoneNumber)) isValid = false;
+        if (!validateField(licenseNoInput, licenseNoError, isValidLicenseNo)) isValid = false;
+        if (!validateField(emailAddressInput, emailAddressError, isValidEmailAddress)) isValid = false;
+        if (!validateField(passwordInput, passwordError, isValidPassword)) isValid = false;
+        if (!validateField(confirmPasswordInput, confirmPasswordError, isValidConfirmPassword)) isValid = false;
+        if (!isPolicyChecked()) isValid = false;
+
+        if (!isValid) {
+            event.preventDefault();
+            alert('Please correct the errors in the form before creating your account.');
+        }
+    });
+});
+    </script>
+  </body>
+</html>
+{% endblock content %}

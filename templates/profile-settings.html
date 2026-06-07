@@ -1,0 +1,465 @@
+{% set hide_layout_parts = True %}
+{% extends "master.html" %}
+{% block title%} profile settings {%endblock %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your profile settings, change password, and update account information on Ashwanika Mobility.">
+    <meta name="keywords" content="profile settings, account management, password change, Ashwanika Mobility, user dashboard">
+    <title>Profile Settings - Ashwanika Mobility</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .aw-form-group label {
+            font-weight: 500;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .aw-btn {
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .aw-btn-primary {
+            background-color: #4c51bf;
+            color: white;
+            border: 1px solid #4c51bf;
+        }
+        .aw-btn-primary:hover {
+            background-color: #434190;
+        }
+        .aw-btn-secondary {
+            background-color: #f7fafc;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+        }
+        .aw-btn-secondary:hover {
+            background-color: #edf2f7;
+        }
+        .aw-btn-danger {
+            background-color: #e53e3e;
+            color: white;
+            border: 1px solid #e53e3e;
+        }
+        .aw-btn-danger:hover {
+            background-color: #c53030;
+        }
+        .feedback-message {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+        .feedback-message.success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .feedback-message.error {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="user-dashboard-body">
+
+    <div class="dashboard-container">
+        <aside class="dashboard-sidebar">
+            <div class="user-info">
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+                <div class="user-name" id="sidebar-user-name">{{user.fullName}}</div>
+                <div class="user-email" id="sidebar-user-email">{{user.email}}</div>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item" data-page="home"><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item" ><a href="userdashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li class="nav-item" ><a href="my-bookings"><i class="fas fa-book"></i> My Bookings</a></li>
+                <li class="nav-item"><a href="{{ url_for('my_payments') }}"><i class="fas fa-credit-card"></i> My Payments</a></li>
+                <li class="nav-item active" ><a href="profile-settings"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+                <li class="nav-item"><a href="payment-methods"><i class="fas fa-credit-card"></i> Payment Methods</a></li>
+                <li class="nav-item" ><a href="notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li class="nav-item" ><a href="help-support"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+                <li class="nav-item"><a href="{{url_for('logout')}}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-content">
+            <header class="dashboard-header" id="dashboard-welcome">
+                Welcome back, {{user.fullName}}!
+            </header>
+
+            <h1 class="dashboard-content-title">Profile Settings</h1>
+
+            <div class="aw-main-content-wrapper">
+                <h2 class="text-xl font-semibold mb-6 text-gray-800">General Information</h2>
+                <div id="profile-feedback" class="hidden feedback-message"></div>
+                <form id="profile-form">
+                    <div class="aw-form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" value="{{user.fullName}}">
+                    </div>
+                    <div class="aw-form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" value="{{user.email}}" readonly>
+                    </div>
+                    <div class="aw-form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="text" id="phone" value="{{user.phone}}">
+                    </div>
+                    <div class="aw-form-actions justify-end flex space-x-4 mt-6">
+                        <button type="button" id="discard-profile-btn" class="aw-btn aw-btn-secondary">Discard</button>
+                        <button type="submit" class="aw-btn aw-btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="aw-main-content-wrapper mt-8">
+                <h2 class="text-xl font-semibold mb-6 text-gray-800">Change Password</h2>
+                <div id="password-feedback" class="hidden feedback-message"></div>
+                <form id="password-form">
+                    <div class="aw-form-group">
+                        <label for="current-password">Current Password</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="current-password" autocomplete="current-password">
+                            <i class="fas fa-eye toggle-password" id="toggleCurrentPassword"></i>
+                        </div>
+                    </div>
+                    <div class="aw-form-group">
+                        <label for="password">New Password</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="password" autocomplete="new-password">
+                            <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+                        </div>
+                    </div>
+                    <div class="aw-form-group">
+                        <label for="confirm-password">Confirm New Password</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="confirm-password" autocomplete="new-password">
+                            <i class="fas fa-eye toggle-password" id="toggleConfirmPassword"></i>
+                        </div>
+                    </div>
+                    <div class="aw-form-actions justify-end flex space-x-4 mt-6">
+                        <button type="button" id="discard-password-btn" class="aw-btn aw-btn-secondary">Discard</button>
+                        <button type="submit" class="aw-btn aw-btn-primary">Update Password</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="aw-main-content-wrapper mt-8">
+                <h2 class="text-xl font-semibold mb-6 text-red-600">Account Management</h2>
+                <div id="account-feedback" class="hidden feedback-message"></div>
+                <p class="text-gray-700 mb-4">
+                    Temporarily deactivate your account. Your data will be preserved, and you can reactivate it later by logging back in.
+                </p>
+                <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
+                    <button type="button" id="deactivate-btn" class="aw-btn aw-btn-secondary">
+                        <i class="fas fa-user-slash mr-2"></i> Deactivate Account
+                    </button>
+                    <button type="button" id="delete-btn" class="aw-btn aw-btn-danger">
+                        <i class="fas fa-trash-alt mr-2"></i> Delete Account
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal for confirmation -->
+    <div id="confirmation-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white p-6 rounded-lg shadow-xl max-w-sm w-full mx-4">
+            <h3 class="text-lg font-bold mb-4" id="modal-title"></h3>
+            <p class="text-gray-700 mb-6" id="modal-message"></p>
+            <div class="flex justify-end space-x-4">
+                <button type="button" id="modal-cancel-btn" class="aw-btn aw-btn-secondary">Cancel</button>
+                <button type="button" id="modal-confirm-btn" class="aw-btn aw-btn-danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        // DOM element references
+        const profileForm = document.getElementById('profile-form');
+        const passwordForm = document.getElementById('password-form');
+        const discardProfileBtn = document.getElementById('discard-profile-btn');
+        const discardPasswordBtn = document.getElementById('discard-password-btn');
+        const deactivateBtn = document.getElementById('deactivate-btn');
+        const deleteBtn = document.getElementById('delete-btn');
+        const feedbackAreas = {
+            profile: document.getElementById('profile-feedback'),
+            password: document.getElementById('password-feedback'),
+            account: document.getElementById('account-feedback')
+        };
+        const fullName = document.getElementById('full-name');
+        const email = document.getElementById('email');
+        const phone = document.getElementById('phone');
+        const sidebarUserName = document.getElementById('sidebar-user-name');
+        const sidebarUserEmail = document.getElementById('sidebar-user-email');
+        const dashboardWelcome = document.getElementById('dashboard-welcome');
+        
+        // Modal elements
+        const modal = document.getElementById('confirmation-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+        const modalCancelBtn = document.getElementById('modal-cancel-btn');
+        
+        // Variable to hold the initial user data for resetting the form
+        let initialUserData = {};
+
+        // Function to display messages in the feedback areas with icons
+        function showFeedback(type, message, isSuccess) {
+            const feedbackArea = feedbackAreas[type];
+            if (!feedbackArea) return;
+
+            // Clear existing classes and content
+            feedbackArea.classList.add('hidden');
+            feedbackArea.innerHTML = '';
+
+            const icon = document.createElement('i');
+            icon.classList.add('mr-3');
+            if (isSuccess) {
+                feedbackArea.classList.remove('error');
+                feedbackArea.classList.add('success');
+                icon.classList.add('fas', 'fa-check-circle');
+            } else {
+                feedbackArea.classList.remove('success');
+                feedbackArea.classList.add('error');
+                icon.classList.add('fas', 'fa-exclamation-triangle');
+            }
+
+            feedbackArea.appendChild(icon);
+            feedbackArea.appendChild(document.createTextNode(message));
+            feedbackArea.classList.remove('hidden');
+        }
+
+        // Function to hide messages in the feedback areas
+        function hideFeedback(type) {
+            const feedbackArea = feedbackAreas[type];
+            if (!feedbackArea) return;
+            feedbackArea.classList.add('hidden');
+        }
+
+        
+document.addEventListener('DOMContentLoaded', function() {
+    const sidebarLinks = document.querySelectorAll('.dashboard-sidebar .nav-item');
+    let currentPageIdentifier = 'profile-settings';
+
+    const getPageIdentifierFromUrl = () => {
+        const path = window.location.pathname;
+           if (path.includes('home.html')) {
+               return 'home';
+           } else if (path.includes('checkdashboard.html')) {
+               return 'dashboard';
+           } else if (path.includes('my-bookings.html')) {
+                return 'my-bookings';
+        } else if (path.includes('profile-settings.html')) {
+            return 'profile-settings';
+        } else if (path.includes('payment-methods.html')) {
+            return 'payment-methods';
+        } else if (path.includes('notifications.html')) {
+            return 'notifications';
+        } else if (path.includes('help-support.html')) {
+           return 'help-support';
+        } else if (path.includes('login.html')) {
+            return 'logout';
+        }
+        return 'profile-settings';
+    };
+
+    currentPageIdentifier = getPageIdentifierFromUrl();
+
+    sidebarLinks.forEach(item => {
+        item.classList.remove('active');
+        if (item.dataset.page === currentPageIdentifier) {
+            item.classList.add('active');
+        }
+    });
+});
+
+        
+        const togglePasswordVisibility = (input, icon) => {
+                const passwordInput = document.getElementById(input);
+                const toggleIcon = document.getElementById(icon);
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    toggleIcon.classList.remove('fa-eye');
+                    toggleIcon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    toggleIcon.classList.remove('fa-eye-slash');
+                    toggleIcon.classList.add('fa-eye');
+                }
+            };
+            
+            // Attach event listeners for password visibility toggles
+            document.querySelectorAll('.toggle-password').forEach(icon => {
+                icon.addEventListener('click', () => {
+                    const inputId = icon.previousElementSibling.id;
+                    togglePasswordVisibility(inputId, icon.id);
+                });
+            });
+
+        // This function runs once on page load to store the initial state from the HTML template
+        function storeInitialDataFromDOM() {
+            initialUserData = {
+                fullName: fullName.value,
+                email: email.value,
+                phone: phone.value
+            };
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            storeInitialDataFromDOM();
+        });
+
+        // Reset profile form to its initial state using the stored data
+        function resetProfileForm() {
+            fullName.value = initialUserData.fullName;
+            email.value = initialUserData.email;
+            phone.value = initialUserData.phone;
+            hideFeedback('profile'); // Clear any feedback messages
+        }
+
+        // Reset password form to its initial state
+        function resetPasswordForm() {
+            passwordForm.reset();
+            hideFeedback('password');
+        }
+        
+        // Event listeners for discard buttons
+        discardProfileBtn.addEventListener('click', resetProfileForm);
+        discardPasswordBtn.addEventListener('click', resetPasswordForm);
+
+        // Handle profile form submission
+        profileForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const newFullName = fullName.value;
+            const newPhone = phone.value;
+            
+            try {
+                const response = await fetch('/update-profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fullName: newFullName, phone: newPhone })
+                });
+                const result = await response.json();
+                showFeedback('profile', result.message, result.success);
+
+                if (result.success) {
+                    // Use data from the server's response
+                    sidebarUserName.textContent = result.user.fullName;
+                    dashboardWelcome.textContent = `Welcome back, ${result.user.fullName}!`;
+
+                    // Also update the form inputs with the server's response
+                    fullName.value = result.user.fullName;
+                    phone.value = result.user.phone;
+
+                    // And update the initial data
+                    storeInitialDataFromDOM();
+                }
+            } catch (error) {
+                showFeedback('profile', 'An error occurred while updating profile.', false);
+                console.error('Error updating profile:', error);
+            }
+        });
+
+        // Handle password form submission
+        passwordForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            if (newPassword !== confirmPassword) {
+                showFeedback('password', 'New passwords do not match.', false);
+                return;
+            }
+            if (newPassword.length < 8) {
+                showFeedback('password', 'New password must be at least 8 characters long.', false);
+                return;
+            }
+
+            try {
+                const response = await fetch('/change-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ currentPassword, newPassword })
+                });
+                const result = await response.json();
+                showFeedback('password', result.message, result.success);
+                if (result.success) {
+                    passwordForm.reset();
+                }
+            } catch (error) {
+                showFeedback('password', 'An error occurred while changing password.', false);
+                console.error('Error changing password:', error);
+            }
+        });
+
+        // Show deactivate confirmation modal
+        deactivateBtn.addEventListener('click', () => {
+            modalTitle.textContent = "Confirm Account Deactivation";
+            modalMessage.textContent = "Are you sure you want to deactivate your account? You can reactivate it later by logging in again.";
+            modal.classList.remove('hidden');
+            modalConfirmBtn.onclick = () => handleDeactivate();
+        });
+
+        // Handle Deactivate Account confirmation
+        async function handleDeactivate() {
+            modal.classList.add('hidden');
+            hideFeedback('account');
+            try {
+                const response = await fetch('/deactivate-account', { method: 'POST' });
+                const result = await response.json();
+                showFeedback('account', result.message, result.success);
+                if (result.success) {
+                    setTimeout(() => window.location.href = '/login', 2000);
+                }
+            } catch (error) {
+                showFeedback('account', 'An error occurred while deactivating account.', false);
+                console.error('Error deactivating account:', error);
+            }
+        }
+        
+        // Show delete confirmation modal
+        deleteBtn.addEventListener('click', () => {
+            modalTitle.textContent = "Confirm Account Deletion";
+            modalMessage.textContent = "Are you sure you want to permanently delete your account? This action cannot be undone.";
+            modal.classList.remove('hidden');
+            modalConfirmBtn.onclick = () => handleDelete();
+        });
+
+        // Hide confirmation modal
+        modalCancelBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+        });
+
+        // Handle Delete Account confirmation
+        async function handleDelete() {
+            modal.classList.add('hidden');
+            hideFeedback('account');
+            try {
+                const response = await fetch('/delete-account', { method: 'POST' });
+                const result = await response.json();
+                showFeedback('account', result.message, result.success);
+                if (result.success) {
+                    setTimeout(() => window.location.href = '/', 2000);
+                }
+            } catch (error) {
+                showFeedback('account', 'An error occurred while deleting account.', false);
+                console.error('Error deleting account:', error);
+            }
+        }
+
+    </script>
+    
+</body>
+</html>
+{% endblock %}

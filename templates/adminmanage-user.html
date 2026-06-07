@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Admin dashboard for managing users and admins.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Dashboard for Ashwanika Mobility - manage vehicles, bookings, users, reports, and system settings.">
+    <meta name="keywords" content="admin dashboard, Ashwanika Mobility, vehicle management, booking management, user management, reports, analytics, system settings">
+    <title>Manage Users - Ashwanika Mobility Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admincss.css')}}">
+</head>
+<body class="admin-body">
+
+    <div class="admin-dashboard-container">
+        <aside class="admin-dashboard-sidebar">
+            <div class="admin-profile-summary">
+                <div class="admin-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="admin-info">
+                    <p class="admin-name">ID: {{admin.accountid}}</p>
+                    <p class="admin-email">{{admin.email}}</p>
+                </div>
+            </div>
+
+            <nav class="admin-sidebar-nav">
+                <ul>
+                    <li><a href="{{url_for('admin_dashboard')}}" class="admin-sidebar-nav-link" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="{{url_for('admin_managevehicles')}}" class="admin-sidebar-nav-link" data-page="manage-vehicles"><i class="fas fa-car-alt"></i> Manage Vehicles</a></li>
+                    <li><a href="{{url_for('admin_managebooking')}}" class="admin-sidebar-nav-link" data-page="manage-bookings"><i class="fas fa-clipboard-list"></i> Manage Bookings</a></li>
+                    <li><a href="{{url_for('admin_manageuser')}}" class="admin-sidebar-nav-link active" data-page="manage-users"><i class="fas fa-users"></i> Manage Users</a></li>
+                    <li><a href="{{url_for('admin_managedrivers')}}" class="admin-sidebar-nav-link" data-page="manage-drivers"><i class="fas fa-id-card"></i> Manage Drivers</a></li>
+                    <li><a href="{{url_for('admin_reportsanalytics')}}" class="admin-sidebar-nav-link" data-page="reports"><i class="fas fa-chart-line"></i> Reports & Analytics</a></li>
+                    <li><a href="{{url_for('admin_systemsetting')}}" class="admin-sidebar-nav-link" data-page="settings"><i class="fas fa-cog"></i> System Settings</a></li>
+                    <li><a href="{{ url_for('admin_logout')}}" class="admin-sidebar-nav-link" data-page="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-dashboard-main-content">
+            <div class="admin-dashboard-header">
+                <h1 class="text-gray-900">Manage Users</h1>
+                <p class="admin-welcome-message">View, add, and manage user accounts.</p>
+            </div>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <ul class="flashes">
+                {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            {% endwith %}
+
+            <h2 class="section-title">Registered Users</h2>
+            <div class="admin-user-management-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>License No.</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>{{ user.fullName }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ user.phone }}</td>
+                            <td>{{ user.licenseno if user.licenseno else 'NULL' }}</td>
+                            <td><span class="status-badge status-{{ user.status | lower }}">{{ user.status }}</span></td>
+                            <td class="action-buttons">
+                                <form action="{{ url_for('admin_reset_password') }}" method="post" class="action-form">
+                                    <input type="hidden" name="user_id" value="{{ user.id }}">
+                                    <button type="submit" class="edit-btn" onclick="return confirm('Are you sure you want to reset the password for this user?');"><i class="fas fa-key"></i> Reset Password</button>
+                                </form>
+                                {% if user.status == 'Blocked' %}
+                                    <form action="{{ url_for('admin_unblock_user') }}" method="post" class="action-form">
+                                        <input type="hidden" name="user_id" value="{{ user.id }}">
+                                        <button type="submit" class="edit-btn" onclick="return confirm('Are you sure you want to unblock this user?');"><i class="fas fa-unlock"></i> Unblock User</button>
+                                    </form>
+                                    {% else %}
+                                    <form action="{{ url_for('admin_block_user') }}" method="post" class="action-form">
+                                        <input type="hidden" name="user_id" value="{{ user.id }}">
+                                        <button type="submit" class="cancel-btn" onclick="return confirm('Are you sure you want to block this user?');"><i class="fas fa-ban"></i> Block User</button>
+                                    </form>
+                                {%endif%}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="section-title mt-8">Admin Accounts</h2>
+            <div class="flex justify-start mb-4">
+                 <button id="addAdminBtn" class="add-user-btn" onclick="openAddAdminModal()">
+                    <i class="fas fa-user-plus"></i> Add New Admin
+                </button>
+            </div>
+            <div class="admin-user-management-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Account ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for admin_user in admins %}
+                        <tr>
+                            <td>{{ admin_user.id }}</td>
+                            <td>{{ admin_user.accountid }}</td>
+                            <td>{{ admin_user.fullName }}</td>
+                            <td>{{ admin_user.email }}</td>
+                            <td><span class="status-badge status-{{ admin_user.status | lower }}">{{ admin_user.status }}</span></td>
+                            <td class="action-buttons">
+                                <form action="{{ url_for('admin_change_status') }}" method="post" class="action-form">
+                                    <input type="hidden" name="admin_id" value="{{ admin_user.id }}">
+                                    <input type="hidden" name="new_status" value="{{ 'Inactive' if admin_user.status == 'Active' else 'Active' }}">
+                                    <button type="submit" class="change-status-btn"
+                                            {% if admin.accountid != admin_user.accountid and admin.status == 'Inactive' %}disabled{% endif %}
+                                            {% if admin.accountid == admin_user.accountid and admin_user.status == 'Active' and active_admin_count <= 1 %}disabled{% endif %}
+                                            onclick="return confirm('Are you sure you want to change the status of this admin?');">
+                                        {% if admin_user.status == 'Active' %}
+                                            <i class="fas fa-ban"></i> Deactivate
+                                        {% else %}
+                                            <i class="fas fa-check"></i> Activate
+                                        {% endif %}
+                                    </button>
+                                </form>
+                                <form action="{{ url_for('admin_reset_passcode') }}" method="post" class="action-form">
+                                    <input type="hidden" name="admin_id" value="{{ admin_user.id }}">
+                                    <button type="submit" class="reset-passcode-btn" onclick="return confirm('Are you sure you want to reset the passcode for this admin?');"><i class="fas fa-lock"></i> Reset Passcode</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="addAdminModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeAddAdminModal()">❌</span>
+            <h2>Add New Admin</h2>
+            <form id="addAdminForm" class="modal-form" action="{{ url_for('add_admin') }}" method="post">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status" name="status" required>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="accountid">Account ID</label>
+                        <input type="text" id="accountid" name="accountid" placeholder="Enter unique ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="passcode">Passcode</label>
+                        <input type="password" id="passcode" name="passcode" placeholder="Enter passcode" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="closeAddAdminModal()">Cancel</button>
+                    <button type="submit" class="save-btn">Add Admin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Adjusting JS for the new modal and table structure
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarLinks = document.querySelectorAll('.admin-sidebar-nav-link');
+            const currentPageIdentifier = 'manage-users';
+
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === currentPageIdentifier) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Admin Modal Logic
+            const addAdminModal = document.getElementById('addAdminModal');
+            window.openAddAdminModal = function() {
+                addAdminModal.style.display = 'flex';
+            };
+            window.closeAddAdminModal = function() {
+                addAdminModal.style.display = 'none';
+            };
+            window.onclick = function(event) {
+                if (event.target == addAdminModal) {
+                    closeAddAdminModal();
+                }
+            };
+        });
+
+    </script>
+</body>
+</html>

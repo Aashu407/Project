@@ -1,0 +1,95 @@
+{%extends "master.html" %}
+{% block title %}about{% endblock title %}  
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>About Us</title>
+    <meta name="description" content="Learn about Ashwanika Mobility, our mission, vision, values, and dedicated team providing seamless vehicle rental solutions.">
+    <meta name="keywords" content="Ashwanika Mobility, vehicle rental, mobility solutions, mission, vision, values, team, partnerships">
+</head>
+<body class="about">
+    
+<section>
+<div class="about-section">
+    <div class="about-values-section">
+        <!-- Core Values Section -->
+        <h2 class="values-section-heading">Core Values: The Pillars of Our Promise</h2>
+        <h3 class="values-section-subheading"> Your Seamless Journey, Our Commitment</h3>
+        <p class="values-section-intro">Choosing Ashwanika Mobility means choosing a partner dedicated to your comfort and convenience.
+        Our commitment to excellence is built upon a foundation of unwavering values:
+        </p>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-card-icon"><i class="fas fa-handshake"></i></div> <!-- Icon: Handshake for Customer Centricity -->
+                <h3>Customer Centricity</h3>
+                <p>Your needs are our compass. We listen, adapt, and innovate to ensure your experience is always at the forefront of our service design.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-card-icon"><i class="fas fa-shield-alt"></i></div> <!-- Icon: Shield for Excellence & Reliability -->
+                    <h3>Excellence & Reliability</h3>
+                    <p>From our meticulously maintained fleet to our cutting-edge technology and dedicated team, we are committed to delivering superior quality and unwavering reliability in every interaction.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-card-icon"><i class="fas fa-route"></i></div> <!-- Icon: Route/Path for Effortless Experience -->
+                    <h3>Effortless Experience</h3>
+                    <p>We champion simplicity and efficiency. Our intuitive platforms and streamlined processes are designed to make your journey with us smooth, swift, and stress-free.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-card-icon"><i class="fas fa-lightbulb"></i></div> <!-- Icon: Lightbulb for Innovation -->
+                    <h3>Innovation</h3>
+                    <p>We are forward-thinkers, constantly exploring new ways to enhance mobility, integrate smart solutions, and provide you with the latest in travel convenience.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-card-icon"><i class="fas fa-balance-scale"></i></div> <!-- Icon: Balance Scale for Integrity & Transparency -->
+                    <h3>Integrity & Transparency</h3>
+                    <p>We operate with complete honesty and clarity, building trust through straightforward pricing, clear policies, and open communication.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-card-icon"><i class="fas fa-car-side"></i></div> <!-- Icon: Car for Diverse Fleet -->
+                    <h3>A Diverse & Modern Fleet</h3>
+                    <p>From agile two-wheelers to premium cars and spacious group vehicles, our expansive fleet is curated to offer the perfect ride for every purpose.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-card-icon"><i class="fas fa-mobile-alt"></i></div> <!-- Icon: Mobile for Digital Platforms -->
+                    <h3>Intuitive Digital Platforms</h3>
+                    <p>Our user-friendly website and app ensure effortless browsing, booking, and management of your rentals anytime, anywhere.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-card-icon"><i class="fas fa-headset"></i></div> <!-- Icon: Headset for Unrivaled Support -->
+                    <h3>Unrivaled Support</h3>
+                    <p>Our dedicated 24/7 customer support team is always ready to assist you, ensuring peace of mind throughout your journey.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-card-icon"><i class="fas fa-infinity"></i></div> <!-- Icon: Infinity for Seamless Solutions -->
+                    <h3>Seamless Solutions</h3>
+                    <p>We integrate advanced technology and thoughtful services, from flexible rental options to transparent pricing, all designed to make your mobility experience truly effortless.</p>
+                </div>
+            </div>
+        </div>
+    
+        <div class="about-mission-vision-section">
+            <div class="about-mission-vision-box">
+                <h3>Our Mission</h3>
+                <p>Our mission is to provide comprehensive, reliable, and truly effortless vehicle rental solutions, connecting individuals and businesses to their 
+                    destinations with unparalleled service and innovative ease. We strive to empower every journey, making it a sophisticated and seamless experience.</p>
+            </div>
+            <div class="about-mission-vision-box">
+                <h3>Our Vision</h3>
+                <p>To be the foremost leader in smart mobility solutions, continuously setting new benchmarks for convenience, quality, and customer satisfaction, 
+                    and becoming the trusted name that unlocks effortless travel possibilities for everyone.</p>
+            </div>
+        </div>
+        <h2 class="partnership"> Our Partnerships</h2>
+        <div class="about-partner-logos">
+            <div class="logo1"> <img src="{{ url_for('static',filename='images/esewa.png')}}" alt="Esewa image" height="auto" width="auto"></div>
+            <div class="logo2"> <img src="{{ url_for('static',filename='images/khalti.png')}}" alt="Khalti image" height="auto" width="auto"></div>
+            <div class="logo3"> <img src="{{ url_for('static',filename='images/PrabhuPay.png')}}" alt="PrabhuPay image" height="auto" width="auto"></div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
+{%endblock content %}

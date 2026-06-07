@@ -1,0 +1,155 @@
+{%extends "master.html" %}
+{% block title %}home{% endblock title %}  
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Ashwanika Mobility - Your gateway to effortless vehicle rental. Explore cars, scooters, vans, and more for every journey.">
+  <meta name="keywords" content="vehicle rental, car hire, scooter rental, van rental, Ashwanika Mobility, mobility solutions, travel, transportation">
+  <title>Home Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="home">
+  <div class=" home-slider">
+    <div id="slider" class="slider-container">
+        <div id="slides-wrapper" class="slides-wrapper">
+        </div>
+
+        <div id="slider-nav" class="slider-nav">
+        </div>
+
+        <div class="progress-bar">
+            <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+    </div>
+  </div>
+  <div class="home-container">
+    <div class="home-row">
+      <div class="home-textcolumn">
+        <p>Explore your world with Ashwanika Mobility, your comprehensive vehicle rental solution. 
+          From nimble scooters perfect for navigating bustling streets to comfortable cars for family adventures and robust SUVs
+           for exploring diverse landscapes, we offer the ideal ride for every journey you envision. 
+           Discover the freedom and convenience of renting your perfect vehicle with ease.
+        </p>
+      </div>
+      <div class="home-imagecolumn">
+        <img src="{{ url_for('static',filename='images/index.png')}}" alt="index image" height="auto" width="auto">
+      </div>
+    </div>
+    
+    <!-- Image and Text Section -->
+    <div class="home-row">
+      <div class="home-imagecolumn">
+        <img src="{{ url_for('static',filename='images/home.jpg')}}" alt="home image" height="auto" width="auto">
+      </div>
+      <div class="home-textcolumn">
+        <p>
+          Ashwanika Mobility offers ultimate flexibility with its diverse fleet, providing options for quick errands, daily commutes, or weekend getaways. 
+          The service ensures a seamless rental experience tailored to individual needs.
+        </p>
+      </div>
+    </div>
+
+    <div class="home-booking-option">
+      <div class="home-bookingtext">
+        <h1 class="home-booknow-heading">Ready for your next adventure?</h1>
+        <h3 class="home-booking-subheading">Your Seamless Journey Awaits: Book Now</h3>
+        
+        <p>Discover your perfect mobility solution with Ashwanika Mobility. 
+          Explore our diverse fleet and book your ideal ride effortlessly in just a few simple steps. 
+          Start your effortless journey today, guided by ease and expertise.
+        </p>
+      </div>
+      <a href="booking"><button class="btn">Book Now</button></a>
+    </div>
+    
+    <!-- Key Features -->
+    <h2>Key Features</h2>
+    <div class="home-key-features">
+      <div class="feature-box">
+        <div class="box-title">Unmatched Variety</div>
+        <p>Access an extensive fleet of cars, scooters, motorcycles, bicycles, vans, and more - all on one platform. 
+          Whatever your mobility need, we have you covered.</p>
+      </div>
+      <div class="feature-box">
+        <div class="box-title">Seamless Online Booking</div>
+        <p>Our intuitive app and website make it quick and easy to browse, select, and book your desired vehicle anytime, anywhere.</p>
+      </div>
+      <div class="feature-box">
+        <div class="box-title">Convenient Pick-up & Drop-off</div>
+        <p>Choose from multiple strategically located points for hassle-free vehicle retrieval and return.</p>
+      </div>
+    </div>
+
+    <!-- Additional Features -->
+    <h2>Additional Features</h2>
+    <div class="home-additional-features">
+      <div class="feature-box">
+        <div class="box-title">Flexible Rental Options</div>
+        <p>Enjoy hourly, daily, weekly, and long-term rental options to suit your specific duration and travel plans.</p>
+      </div>
+      <div class="feature-box">
+        <div class="box-title">Transparent Pricing</div>
+        <p>We believe in clear and upfront pricing with no hidden fees, ensuring you know exactly what you're paying for your rental.</p>
+      </div>
+      <div class="feature-box">
+        <div class="box-title">24/7 Customer Support</div>
+        <p>Our dedicated support team is available around the clock to assist you with any inquiries or assistance you may need during your rental.</p>
+      </div> 
+      <div class="feature-box">
+        <div class="box-title">Well-Maintained Fleet</div>
+        <p>Travel with confidence in our regularly inspected and meticulously maintained vehicles, ensuring a safe and comfortable experience.</p>
+      </div>
+      <div class="feature-box">
+        <div class="box-title">Diverse Payment Solutions</div>
+        <p>Enjoy the convenience of multiple secure payment methods, offering seamless and flexible transactions for your rentals.</p>
+      </div>
+      <div class="feature-box">
+        <div class="box-title">Seamless Digital Access</div>
+        <p>For select vehicles, unlock and start your ride directly from your Ashwanika Mobility app, offering ultimate convenience</p>
+      </div>
+    </div>
+    <div class="section categories">
+      <div class="vehicle-categories-section" >
+        <div class="category-container category-header-content">
+            <h1>Explore Our Vehicle Categories!</h1>
+            <p>Find the perfect ride for your journey.</p>
+            
+            <div class="category-grid">
+                <article class="category-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-motorcycle fa-icon" aria-hidden="true"></i>
+                    </div>
+                    <h3>Bike and Scooter</h3>
+                    <p>Agile rides for urban exploration and quick commutes.</p>
+                    <a href="bike&scooter"><button class="btn-browse">Browse Now</button></a>
+                </article>
+
+                <article class="category-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-car fa-icon" aria-hidden="true"></i>
+                    </div>
+                    <h3>Cars</h3>
+                    <p>Sedans, SUVs, and more for every travel need and group size.</p>
+                    <a href="car"><button class="btn-browse">Browse Now</button></a>
+                </article>
+
+                <article class="category-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-shuttle-van fa-icon" aria-hidden="true"></i>
+                    </div>
+                    <h3>Vans and Minibus</h3>
+                    <p>Spacious options for group travel, events, and larger cargo.</p>
+                    <a href="van&minibus"><button class="btn-browse">Browse Now</button></a>
+                </article>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+{%endblock content %}

@@ -1,0 +1,1001 @@
+/* Basic body reset and font-family applied directly to body */
+.admin-login-body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    display: flex;
+    justify-content: center;
+    color: dodgerblue;
+}
+
+/* Explicitly apply box-sizing to .admin-login-items and its relevant descendants
+to ensure consistent box model behavior within the form. */
+.admin-login-body .admin-login-items,
+.admin-login-body .admin-login-items h1,
+.admin-login-body .admin-login-items .adminform-login,
+.admin-login-body .admin-login-items .adminlogin-input,
+.admin-login-body .admin-login-items .adminlogin-input input,
+.admin-login-body .admin-login-items .adminlogin-input i,
+.admin-login-body .admin-login-items .btwn,
+.admin-login-body .admin-login-items button,
+.admin-login-body .admin-login-items .admin-login-remember,
+.admin-login-body .admin-login-items .admin-login-remember label,
+.admin-login-body .admin-login-items .admin-login-remember label input {
+    box-sizing: border-box;
+}
+
+/* Explicitly reset margin and padding for elements that typically have browser defaults
+within the form. Specific margins/paddings defined later will override these. */
+.admin-login-body .admin-login-items h1,
+.admin-login-body .admin-login-items .adminform-login {
+    margin: 0;
+    padding: 0;
+}
+
+/* Page Layout Styles */
+.admin-login-body .body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: whitesmoke;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Form Container Styles */
+.admin-login-body .admin-login-items {
+    width: 420px;
+    background-color: transparent;
+    border: 2px solid rgba(0, 0, 0, .2);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+    color: dodgerblue;
+    border-radius: 10px;
+    padding: 30px 40px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+/* Login Title */
+.admin-login-body .admin-login-items h1 {
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* Input Field Container */
+.admin-login-body .admin-login-items .adminlogin-input {
+    width: 100%;
+    height: 50px;
+    position: relative;
+    margin: 0;
+    margin-bottom: 25px;
+}
+
+/* Input Field Styling */
+.admin-login-body .admin-login-items .adminlogin-input input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 2);
+    border-radius: 40px;
+    font-size: 16px;
+    color: black;
+    padding: 20px 45px 20px 20px;
+}
+
+.admin-login-body .admin-login-items .adminlogin-input input::placeholder {
+    color: grey;
+}
+
+.admin-login-body .admin-login-items .adminlogin-input i {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Remember Me and Forgot Password Section */
+.admin-login-body .admin-login-items .admin-login-remember {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.admin-login-remember label input {
+    accent-color: black;
+    margin-right: 3px;
+}
+
+
+/* Login Button */
+.admin-login-body .admin-login-items .btwn {
+    width: 100%;
+    height: 45px;
+    background: skyblue;
+    outline: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: white;
+    font-weight: 600;
+    border: 2px solid rgba(255, 255, 255, 2);
+    border-radius: 40px;
+}
+
+
+/* Corrected standard CSS for input password pseudo-elements */
+.admin-login-body input[type="password"]::-webkit-reveal,
+.admin-login-body input[type="password"]::-webkit-clear-button {
+    display: none !important;
+    -webkit-appearance: none !important;
+}
+
+.admin-login-body input[type="password"]::-ms-reveal,
+.admin-login-body input[type="password"]::-ms-clear {
+    display: none;
+}
+
+/* Base Dashboard Styles - Reusing most from user dashboard */
+.admin-body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f2f5; /* Light gray background */
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: #333;
+}
+
+.admin-dashboard-container {
+    background-color: #f8f8f8; /* A slightly lighter main background */
+}
+
+/* Sidebar Navigation */
+.admin-dashboard-sidebar {
+    width: 250px;
+    background-color: #1a202c; /* Darker, more professional admin color */
+    color: white;
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto; /* Allow the sidebar's content to scroll if it overflows */
+    position: fixed; /* This is the key change */
+    top: 0;
+    left: 0;
+    height: 100vh; /* Make the sidebar take up the full height of the viewport */
+    z-index: 100;
+}
+
+.admin-dashboard-sidebar .admin-profile-summary {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 0 15px;
+}
+
+.admin-dashboard-sidebar .admin-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #38a169; /* Admin-specific accent color (green) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 2.5rem;
+    color: white;
+    overflow: hidden;
+ }
+
+.admin-dashboard-sidebar .admin-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-dashboard-sidebar .admin-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.admin-dashboard-sidebar .admin-email {
+    font-size: 0.85rem;
+    color: #a0aec0; /* Lighter gray for email */
+}
+
+.admin-dashboard-sidebar .admin-sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+.admin-dashboard-sidebar .admin-sidebar-nav li {
+    width: 100%;
+}
+
+.admin-dashboard-sidebar .admin-sidebar-nav a {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    color: #e2e8f0; /* Light text color */
+    text-decoration: none;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    width: 100%;
+}
+
+.admin-dashboard-sidebar .admin-sidebar-nav a i {
+    margin-right: 15px;
+    font-size: 1.1rem;
+}
+
+.admin-dashboard-sidebar .admin-sidebar-nav a:hover,
+.admin-dashboard-sidebar .admin-sidebar-nav a.active {
+    background-color: #2d3748; /* Slightly lighter dark background on hover/active */
+    color: #48bb78; /* Admin accent color (green) */
+}
+
+/* Main Content Area */
+.admin-dashboard-main-content {
+    flex-grow: 1;
+    padding: 30px;
+    background-color: #f0f2f5;
+    margin-left: 250px; /* Add a left margin equal to the sidebar's width */
+}
+
+.admin-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.admin-dashboard-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1a202c; /* Darker title color */
+}
+
+.admin-welcome-message {
+    font-size: 1.1rem;
+    color: #555;
+}
+
+/* Overview Cards */
+.admin-overview-cards, .admin-analytics-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.admin-overview-card, .admin-analytics-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-overview-card:hover, .admin-analytics-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.admin-overview-card .card-icon, .admin-analytics-card .card-icon {
+    font-size: 2.5rem;
+    color: #38a169; /* Admin accent color */
+    margin-right: 20px;
+}
+
+.admin-overview-card .card-info, .admin-analytics-card .card-info {
+    flex-grow: 1;
+}
+
+.admin-overview-card .card-info h3 , .admin-analytics-card .card-info h3{
+    font-size: 1rem;
+    color: #718096; /* Slightly darker gray for card titles */
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-overview-card .card-info p, .admin-analytics-card .card-info p {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a202c; /* Darker text for values */
+}
+
+/* Section Titles */
+.admin-body .section-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #1a202c;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Recent Activity/Alerts Table (Reusing table styles) */
+.admin-recent-activity-table { /* Renamed class */
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+
+.admin-recent-activity-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-recent-activity-table th,
+.admin-recent-activity-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-recent-activity-table th {
+    background-color: #ecf0f1;
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.admin-recent-activity-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-recent-activity-table tbody tr:hover {
+    background-color: #f8f8f8;
+}
+
+/* Status Badges (reused with potential new colors) */
+.admin-recent-activity-table .status-badge, .admin-user-management-table .status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+}
+
+/* Admin-specific status colors */
+.admin-recent-activity-table .status-new { background-color: #4299e1; } /* Blue for New */
+.admin-recent-activity-table .status-resolved, .admin-user-management-table .status-active  { background-color: #38a169; } 
+.admin-recent-activity-table .status-pending ,.admin-user-management-table .status-pending { background-color: #ecc94b; color: #333; } /* Yellow for Pending */
+.admin-recent-activity-table .status-critical ,.admin-user-management-table .status-blocked { background-color: #e53e3e; } /* Red for Critical/Blocked */
+.admin-user-management-table .status-inactive { background-color: #6c757d; } 
+
+/* Responsive Adjustments - Largely same as user dashboard */
+@media (max-width: 768px) {
+    .admin-dashboard-container {
+        flex-direction: column;
+    }
+    .admin-dashboard-sidebar {
+        width: 100%;
+        padding: 15px 0;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .admin-dashboard-sidebar .admin-profile-summary {
+        margin-bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    .admin-dashboard-sidebar .admin-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+        margin: 0;
+    }
+    .admin-dashboard-sidebar .admin-name,
+    .admin-dashboard-sidebar .admin-email {
+        display: none;
+    }
+    .admin-dashboard-sidebar .admin-sidebar-nav {
+        display: none;
+    }
+    .admin-dashboard-main-content {
+        padding: 20px;
+    }
+    .admin-dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 20px;
+    }
+    .admin-dashboard-header h1 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+    .admin-overview-cards, .admin-analytics-cards {
+        grid-template-columns: 1fr;
+    }
+    .admin-body .add-booking-btn ,.admin-body .add-user-btn, .admin-body .add-vehicle-btn, .admin-body .save-settings-btn { 
+        width: 100%;
+    }
+    .admin-body .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+    .admin-body .modal-form .form-grid {
+        grid-template-columns: 1fr; /* Stack columns in modal on small screens */
+    }
+    .admin-body .filters-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .admin-body .filters-container .form-group {
+        min-width: unset; /* Remove min-width for stacking */
+        width: 100%;
+    }
+    .admin-body .filters-container button {
+        width: 100%;
+    }
+}
+
+/* Booking Management Table */
+.admin-body .booking-management-table { 
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+    margin-bottom: 30px; /* Space below table */
+}
+
+.admin-body .booking-management-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-body .booking-management-table th,
+.admin-body .booking-management-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-body .booking-management-table th {
+    background-color: #ecf0f1;
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.admin-body .booking-management-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-body .booking-management-table tbody tr:hover {
+    background-color: #f8f8f8;
+}
+
+.admin-body .action-buttons{
+    display: flex;
+    flex-direction: row;
+    flex-grow: 1;
+    gap: 10px;
+}
+
+.admin-body .action-buttons button {
+    background-color: #4299e1; /* Blue for edit */
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
+    margin-right: 5px;
+    width: max-content;
+    margin-left: 0px;
+}
+
+.admin-body .action-buttons  .edit-btn:hover {
+    background-color: #3182ce;
+}
+
+.admin-body .action-buttons  .cancel-btn ,
+.admin-body .action-buttons  .delete-btn{ /* Specific for booking cancellation */
+    background-color: red; /* Red for cancel */
+}
+
+.admin-body .action-buttons  .cancel-btn:hover,
+.admin-body .action-buttons  .delete-btn:hover {
+    background-color: #c53030;
+}
+
+.admin-body .action-buttons button .view-btn { /* Specific for viewing details */
+    background-color: #63b3ed; /* Lighter blue for view */
+}
+
+.admin-body .action-buttons button .view-btn:hover {
+    background-color: #4299e1;
+}
+
+.admin-body .action-buttons  .view-btn i, .admin-body .action-buttons .edit-btn i,.admin-body .action-buttons  .cancel-btn i{
+    color: black;
+}
+
+/* Add Booking Button (if applicable, though usually bookings are user-initiated) */
+.admin-body .add-booking-btn, .admin-body .add-user-btn, .admin-body .add-vehicle-btn ,.admin-body .save-settings-btn{
+    background-color: #38a169; 
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    transition: background-color 0.2s ease;
+}
+
+.admin-body .add-booking-btn:hover, .admin-body .add-user-btn:hover, .admin-body .add-vehicle-btn:hover, .admin-body .save-settings-btn:hover {
+    background-color: #2f855a;
+}
+
+.admin-body .add-booking-btn i , .admin-body .add-user-btn  i, .admin-body .add-vehicle-btn i, .admin-body .save-settings-btn i{
+    margin-right: 10px;
+}
+
+/* Modal Styles */
+.admin-body .modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+    justify-content: center;
+    align-items: center;
+}
+
+.admin-body .modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 700px; /* Slightly wider for more booking details */
+    position: relative;
+}
+
+.admin-body .close-button {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.admin-body .close-button:hover,
+.admin-body .close-button:focus {
+    color: black;
+    text-decoration: none;
+}
+
+.admin-body .modal-content h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #1a202c;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.admin-body .modal-form .form-grid { 
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.admin-body .modal-form .form-group {
+    margin-bottom: 15px;
+}
+
+.admin-body .modal-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #4a5568;
+}
+
+.admin-body .modal-form input[type="text"],
+.admin-body .modal-form input[type="number"],
+.admin-body .modal-form input[type="date"],
+.admin-body .modal-form input[type="time"],
+.admin-body .modal-form select,
+.admin-body .modal-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.admin-body .modal-form input:focus,
+.admin-body.modal-form select:focus,
+.admin-body .modal-form textarea:focus {
+    border-color: #38a169;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(56, 161, 105, 0.2);
+}
+
+.admin-body .modal-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.admin-body .modal-form .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+    grid-column: 1 / -1; /* Span full width in grid */
+}
+
+.admin-body .modal-form .form-actions button {
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.admin-body .modal-form .form-actions .cancel-btn {
+    background-color: #e2e8f0;
+    color: #4a5568;
+}
+
+.admin-body .modal-form .form-actions .cancel-btn:hover {
+    background-color: #cbd5e0;
+}
+
+.admin-body .modal-form .form-actions .save-btn {
+    background-color: #38a169;
+    color: white;
+}
+
+.admin-body .modal-form .form-actions .save-btn:hover {
+    background-color: #2f855a;
+}
+
+/* User Management Table */
+.admin-user-management-table { /* Renamed class */
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+    margin-bottom: 30px; /* Space below table */
+}
+
+.admin-user-management-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-user-management-table th,
+.admin-user-management-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-user-management-table th {
+    background-color: #ecf0f1;
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.admin-user-management-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-user-management-table tbody tr:hover {
+    background-color: #f8f8f8;
+}
+
+/* Base style for the Change Status button */
+.admin-user-management-table .action-buttons .change-status-btn {
+    /* Existing styles for the button */
+    background-color: #4A90E2;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.admin-user-management-table .action-buttons .change-status-btn:hover:not([disabled]) {
+    background-color: #357ABD;
+}
+
+/* Style for the button when it is disabled */
+.admin-user-management-table .action-buttons .change-status-btn[disabled] {
+    background-color: #666666; /* Gray background */
+    color: white;             /* Darker gray text */
+    cursor: not-allowed;        /* Change cursor to indicate it's not clickable */
+}
+
+.admin-user-management-table .action-buttons.admin-user-management-table tbody .hidden-controls {
+    display: none;
+}
+
+/* Vehicle Management Table */
+.admin-vehicle-management-table {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+    margin-bottom: 30px; /* Space below table */
+}
+
+.admin-vehicle-management-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-vehicle-management-table th,
+.admin-vehicle-management-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-vehicle-management-table th {
+    background-color: #ecf0f1;
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.admin-vehicle-management-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-vehicle-management-table tbody tr:hover {
+    background-color: #f8f8f8;
+}
+
+/* Chart Placeholder Styles */
+.admin-body .chart-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+.admin-body .chart-placeholder {
+    width: 100%;
+    height: 300px; /* Fixed height for chart area */
+    background-color: #e2e8f0; /* Light gray for placeholder */
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #718096;
+    font-weight: 500;
+    font-size: 1.2rem;
+    border: 1px dashed #cbd5e0;
+}
+
+/* Filter/Date Picker Styles */
+.admin-body .filters-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    gap: 15px;
+    align-items: flex-end; /* Align items to the bottom */
+}
+
+.admin-body .filters-container .form-group {
+    margin-bottom: 0; /* Override default form-group margin */
+    flex: 1; /* Allow items to grow */
+    min-width: 150px; /* Minimum width for filter inputs */
+}
+
+.admin-body.filters-container .form-group label {
+    margin-bottom: 5px;
+}
+.admin-body #customDateRange {
+    display: none;
+}
+
+.admin-body .filters-container button {
+    background-color: #4299e1;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.admin-body .filters-container button:hover {
+    background-color: #3182ce;
+}
+
+/* Data Table (reusing existing table styles) */
+.admin-body .data-table {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+.admin-body .data-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-body .data-table th,
+.admin-body .data-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-body .data-table th {
+    background-color: #ecf0f1;
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.admin-body .data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-body .data-table tbody tr:hover {
+    background-color: #f8f8f8;
+}
+
+
+/* Settings Form Styles */
+.admin-body .settings-form-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.admin-body .settings-section {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-body .settings-section:last-child {
+    border-bottom: none; /* No border for the last section */
+    margin-bottom: 0;
+}
+
+.admin-body .settings-section h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 20px;
+}
+
+.admin-body .settings-form-container .form-group {
+    margin-bottom: 20px;
+}
+
+.admin-body .settings-form-container .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #4a5568;
+    font-size: 1rem;
+}
+
+.admin-body .settings-form-container .form-group input[type="text"],
+.admin-body .settings-form-container .form-group input[type="number"],
+.admin-body .settings-form-container .form-group input[type="email"],
+.admin-body .settings-form-container .form-group input[type="url"],
+.admin-body .settings-form-container .form-group select,
+.admin-body .settings-form-container .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.admin-body .settings-form-container .form-group input:focus,
+.admin-body .settings-form-container .form-group select:focus,
+.admin-body .settings-form-container .form-group textarea:focus {
+    border-color: #38a169;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(56, 161, 105, 0.2);
+}
+
+.admin-body .settings-form-container .form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Checkbox/Toggle Switch Styling */
+.admin-body .toggle-switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.admin-body .toggle-switch input[type="checkbox"] {
+    display: none; /* Hide default checkbox */
+}
+
+.admin-body .toggle-switch .slider {
+    width: 40px;
+    height: 20px;
+    background-color: #ccc;
+    border-radius: 20px;
+    position: relative;
+    transition: background-color 0.3s;
+}
+
+.admin-body .toggle-switch .slider:before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: white;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.3s;
+}
+
+.admin-body .toggle-switch input:checked + .slider {
+    background-color: #38a169; /* Green when checked */
+}
+
+.admin-body .toggle-switch input:checked + .slider:before {
+    transform: translateX(20px);
+}

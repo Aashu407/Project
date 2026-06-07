@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bookings - Ashwanika Mobility Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admincss.css')}}">
+</head>
+<body class="admin-body">
+
+    <div class="admin-dashboard-container">
+        <aside class="admin-dashboard-sidebar">
+            <div class="admin-profile-summary">
+                <div class="admin-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="admin-info">
+                    <p class="admin-name">ID: {{admin.accountid}}</p>
+                    <p class="admin-email">{{admin.email}}</p>
+                </div>
+            </div>
+
+            <nav class="admin-sidebar-nav">
+                <ul>
+                    <li><a href="{{url_for('admin_dashboard')}}" class="admin-sidebar-nav-link" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="{{url_for('admin_managevehicles')}}" class="admin-sidebar-nav-link" data-page="manage-vehicles"><i class="fas fa-car-alt"></i> Manage Vehicles</a></li>
+                    <li><a href="{{url_for('admin_managebooking')}}" class="admin-sidebar-nav-link active" data-page="manage-bookings"><i class="fas fa-clipboard-list"></i> Manage Bookings</a></li>
+                    <li><a href="{{url_for('admin_manageuser')}}" class="admin-sidebar-nav-link" data-page="manage-users"><i class="fas fa-users"></i> Manage Users</a></li>
+                    <li><a href="{{url_for('admin_managedrivers')}}" class="admin-sidebar-nav-link" data-page="manage-drivers"><i class="fas fa-id-card"></i> Manage Drivers</a></li>
+                    <li><a href="{{url_for('admin_reportsanalytics')}}" class="admin-sidebar-nav-link" data-page="reports"><i class="fas fa-chart-line"></i> Reports & Analytics</a></li>
+                    <li><a href="{{url_for('admin_systemsetting')}}" class="admin-sidebar-nav-link" data-page="settings"><i class="fas fa-cog"></i> System Settings</a></li>
+                    <li><a href="{{ url_for('admin_logout')}}" class="admin-sidebar-nav-link" data-page="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-dashboard-main-content">
+            <div class="admin-dashboard-header">
+                <h1 class="text-gray-900">Manage Bookings</h1>
+                <p class="admin-welcome-message">View and manage all customer bookings.</p>
+            </div>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <ul class="flashes">
+                    {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            {% endwith %}
+            <h2 class="section-title">All Bookings</h2>
+            <div class="booking-management-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Vehicle</th>
+                            <th>Pick-up</th>
+                            <th>Drop-off</th>
+                            <th>Driver</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingTableBody">
+                        {% for booking in all_bookings %}
+                        <tr id="booking-row-{{ booking.id }}">
+                            <td>{{ booking.id }}</td>
+                            <td>{{ booking.fullName }}</td>
+                            <td>{{ booking.vehiclemodel }}</td>
+                            <td>
+                                {{ booking.pickupdate.strftime('%Y-%m-%d') }}
+                                {% if booking.pickuptime %}
+                                    {{ booking.pickuptime.strftime('%H:%M') }}
+                                {% endif %}
+                            </td>
+                            <td>
+                                {{ booking.dropoffdate.strftime('%Y-%m-%d') }}
+                                {% if booking.dropofftime %}
+                                    {{ booking.dropofftime.strftime('%H:%M') }}
+                                {% endif %}
+                            </td>
+                            <td data-driver-cell-id="{{ booking.id }}">
+                                {% if booking.with_driver == 'True' %}
+                                    {% if booking.driver %}
+                                        Assigned to {{ booking.driver.name }}
+                                    {% else %}
+                                        Needs Driver
+                                    {% endif %}
+                                {% else %}
+                                    Without Driver
+                                {% endif %}
+                            </td>
+                            <td>NPR {{ booking.total_cost }}</td>
+                            <td data-status-cell-id="{{ booking.id }}"><span class="status-badge status-{{ booking.status | lower }}">{{ booking.status }}</span></td>
+                            <td class="action-buttons">
+                                <button class="view-btn" data-booking-id="{{ booking.id }}"><i class="fas fa-eye"></i> View</button>
+                                {% if booking.status == 'Upcoming' and booking.with_driver == 'True' %}
+                                    <button class="edit-btn" data-booking-id="{{ booking.id }}"><i class="fas fa-edit"></i> Edit</button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div> 
+
+        </main>
+    </div>
+    <!-- View Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">❌</span>
+            <h2 id="bookingModalTitle" class="modal-title">Booking Details</h2>
+            <div id="loadingSpinner" class="loading-spinner"></div>
+            <!-- Content will be populated by JavaScript -->
+            <div id="bookingDetailsContent" class="modal-details">
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Booking Modal -->
+    <div id="editBookingModal" class="modal">
+        <div class="edit-modal-content">
+            <span class="close-button" id="closeEditModalBtn">❌</span>
+            <h2 class="edit-modal-title">Edit Booking</h2>
+            <form id="editBookingForm" method="post">
+                <input type="hidden" name="booking_id" id="editBookingId">
+                <div class="form-group">
+                    <label for="bookingIdDisplay">Booking ID</label>
+                    <p id="bookingIdDisplay" class="text-gray-700 font-medium"></p>
+                </div>
+                <div class="form-group">
+                    <label for="assigned_driver">Assign a Driver</label>
+                    <select name="assigned_driver" id="assigned_driver">
+                        <option value="">Select a driver...</option>
+                        {% for driver in available_drivers %}
+                        <option value="{{ driver.id }}">{{ driver.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="status">Update Status</label>
+                    <input name="status" id="status" value="Booked" readonly>
+                </div>
+                <div class="button-group">
+                    <button type="button" id="cancelEditBtn" class="bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400 transition-colors">Cancel</button>
+                    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <h2 id="messageModalTitle" class="modal-title"></h2>
+            <p id="messageModalText" class="mb-6"></p>
+            <div id="messageModalActions" class="flex justify-center space-x-4">
+                <button id="okBtn" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors">OK</button>
+                <button id="cancelBtn" class="bg-gray-300 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-400 transition-colors hidden">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // View Modal Logic (existing code)
+        const bookingModal = document.getElementById('bookingModal');
+        const bookingDetailsContent = document.getElementById('bookingDetailsContent');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const closeButtons = document.querySelectorAll('.close-button');
+
+        document.querySelectorAll('.view-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const bookingId = this.getAttribute('data-booking-id');
+                showModal(bookingModal);
+                loadingSpinner.style.display = 'block';
+                bookingDetailsContent.innerHTML = '';
+
+                fetch(`/adminmanage-booking/view-booking/${bookingId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        loadingSpinner.style.display = 'none';
+                        if (data.status === 'success') {
+                            const booking = data.booking;
+                            let content = `
+                                <div class="detail-row"><strong>Full Name:</strong> ${booking.fullName}</div>
+                                <div class="detail-row"><strong>Phone:</strong> ${booking.phoneno}</div>
+                                <div class="detail-row"><strong>Vehicle:</strong> ${booking.vehiclemodel} (${booking.vehicletype}, ${booking.vehiclecategory})</div>
+                                <div class="detail-row"><strong>Pick-up Date:</strong> ${booking.pickupdate}</div>
+                                <div class="detail-row"><strong>Drop-off Date:</strong> ${booking.dropoffdate}</div>
+                                <div class="detail-row"><strong>Pick-up Time:</strong> ${booking.pickuptime || 'N/A'}</div>
+                                <div class="detail-row"><strong>Drop-off Time:</strong> ${booking.dropofftime || 'N/A'}</div>
+                                <div class="detail-row"><strong>Place:</strong> ${booking.place}</div>
+                                <div class="detail-row"><strong>Driver:</strong> ${booking.driver_name}</div>
+                                <div class="detail-row"><strong>License No:</strong> ${booking.licenseno}</div>
+                                <div class="detail-row"><strong>Payment Method:</strong> ${booking.paymentmethod}</div>
+                                <div class="detail-row"><strong>Status:</strong> <span class="status-badge status-${booking.status.toLowerCase()}">${booking.status}</span></div>
+                                <div class="detail-row"><strong>Vehicle Cost:</strong> NPR ${booking.vehicle_cost.toFixed(2)}</div>
+                                <div class="detail-row"><strong>Driver Cost:</strong>NPR ${booking.driver_cost.toFixed(2) || 'None'}</div>
+                                <div class="detail-row"><strong>TotalCost:</strong>NPR ${booking.total_cost.toFixed(2)}</div>
+                                <div class="detail-row"><strong>Additional Notes:</strong> ${booking.Additionalnotes || 'None'}</div>
+                            `;
+                            bookingDetailsContent.innerHTML = content;
+                        } else {
+                            bookingDetailsContent.innerHTML = `<p class="error-message">${data.message}</p>`;
+                        }
+                    })
+                    .catch(error => {
+                        loadingSpinner.style.display = 'none';
+                        console.error('Error:', error);
+                        bookingDetailsContent.innerHTML = `<p class="error-message">Failed to load booking details.</p>`;
+                    });
+            });
+        });
+
+        closeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                hideModal(bookingModal);
+                hideModal(editBookingModal);
+                hideModal(messageModal);
+            });
+        });
+
+        // Edit Modal Logic
+        const editBookingModal = document.getElementById('editBookingModal');
+        const editBookingForm = document.getElementById('editBookingForm');
+        const editBookingId = document.getElementById('editBookingId');
+        const bookingIdDisplay = document.getElementById('bookingIdDisplay');
+        const assignedDriverSelect = document.getElementById('assigned_driver');
+        const statusInput = document.getElementById('status');
+        
+        let originalStatus = ''; // New variable to store the original status
+
+        document.querySelectorAll('.edit-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const bookingId = this.getAttribute('data-booking-id');
+                
+                showModal(editBookingModal);
+                
+                fetch(`/adminmanage-booking/get-edit-data/${bookingId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            const booking = data.booking;
+                            editBookingId.value = booking.id;
+                            bookingIdDisplay.textContent = `#${booking.id}`;
+                            
+                            // Store the original status when the modal is opened
+                            originalStatus = booking.status; 
+                            
+                            // Check if a driver is already assigned and select it
+                            if (booking.driver_id) {
+                                assignedDriverSelect.value = booking.driver_id;
+                                statusInput.value = 'Booked'; // Status is booked if a driver is assigned
+                            } else {
+                                assignedDriverSelect.value = '';
+                                statusInput.value = originalStatus; // Use the original status if no driver is assigned
+                            }
+
+                        } else {
+                            showMessageModal('Error', data.message);
+                            hideModal(editBookingModal);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error fetching edit data:', error);
+                        showMessageModal('Error', 'Failed to load booking data for editing.');
+                        hideModal(editBookingModal);
+                    });
+            });
+        });
+
+        // New Logic: When a driver is selected, change status to 'Booked'.
+        // When 'Select a driver...' is chosen, revert to the original status.
+        assignedDriverSelect.addEventListener('change', function() {
+            if (this.value) { // A driver has been selected
+                statusInput.value = 'Booked';
+            } else { // 'Select a driver...' has been chosen
+                statusInput.value = originalStatus; // Revert to the stored original status
+            }
+        });
+
+
+        // Handle form submission for editing
+        editBookingForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+            
+            const formData = new FormData(this);
+            const bookingId = formData.get('booking_id');
+
+            fetch(`/adminmanage-booking/edit-booking/${bookingId}`, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    // Update the table row dynamically without a page reload
+                    const driverCell = document.querySelector(`[data-driver-cell-id="${bookingId}"]`);
+                    const statusCell = document.querySelector(`[data-status-cell-id="${bookingId}"]`);
+                    
+                    // Update Driver cell
+                    const selectedDriverOption = assignedDriverSelect.options[assignedDriverSelect.selectedIndex];
+                    if (selectedDriverOption.value) {
+                         driverCell.innerHTML = `Assigned to ${selectedDriverOption.text}`;
+                    } else {
+                        driverCell.innerHTML = `Needs Driver`;
+                    }
+
+                    // Update Status cell
+                    statusCell.innerHTML = `<span class="status-badge status-${statusInput.value.toLowerCase()}">${statusInput.value}</span>`;
+
+                    // Show success message and close modal
+                    showMessageModal('Success', data.message);
+                    hideModal(editBookingModal);
+                } else {
+                    // Show error message
+                    showMessageModal('Error', data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error updating booking:', error);
+                showMessageModal('Error', 'An error occurred while updating the booking.');
+            });
+        });
+
+        // Helper functions for modal visibility
+        function showModal(modalElement) {
+            modalElement.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideModal(modalElement) {
+            modalElement.style.display = 'none';
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        // Custom message modal functionality
+        const messageModal = document.getElementById('messageModal');
+        const messageModalTitle = document.getElementById('messageModalTitle');
+        const messageModalText = document.getElementById('messageModalText');
+        const okBtn = document.getElementById('okBtn');
+
+        function showMessageModal(title, message) {
+            messageModalTitle.textContent = title;
+            messageModalText.textContent = message;
+            showModal(messageModal);
+            okBtn.onclick = () => hideModal(messageModal);
+        }
+
+        // Close buttons for modals
+        document.getElementById('cancelEditBtn').addEventListener('click', () => hideModal(editBookingModal));
+
+        window.onclick = function(event) {
+            if (event.target == bookingModal) {
+                hideModal(bookingModal);
+            }
+            if (event.target == editBookingModal) {
+                hideModal(editBookingModal);
+            }
+            if (event.target == messageModal) {
+                hideModal(messageModal);
+            }
+        }
+    });
+</script>
+</body>
+</html>

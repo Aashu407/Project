@@ -1,0 +1,549 @@
+{% extends "master.html" %}
+{% block title %}Vehicle Booking{% endblock title %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Book your vehicle online with our easy-to-use booking form for cars, bikes, scooters, vans, and minibuses.">
+<meta name="keywords" content="vehicle booking, car rental, bike rental, scooter rental, van, minibus, online booking, Nepal">
+<title>Vehicle Booking</title>
+<style>
+/* REVISED CSS for Booking page */
+.booking-body {
+font-family: 'Segoe UI', sans-serif;
+background-color: white;
+color: #334155;
+margin-top: 40px;
+}
+.booking-body .booking-container {
+max-width: 1100px;
+margin: auto;
+background-color: whitesmoke;
+padding: 30px;
+border-radius: 12px;
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+margin-top: 40px;
+margin-bottom: 40px;
+}
+.booking-body .booking-container h2 {
+text-align: center;
+margin-bottom: 30px;
+color: dodgerblue;
+}
+/* THE CORE FIX: Flexible grid with auto-fit */
+.booking-body .booking-container .form-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr); /* Adjusted for three columns */
+gap: 20px;
+}
+.booking-body .booking-container .form-group {
+display: flex;
+flex-direction: column;
+}
+.booking-body .booking-container .form-group label {
+margin-bottom: 10px;
+font-weight: 600;
+color: dodgerblue;
+}
+.booking-body .booking-container input, select {
+padding: 10px;
+border: 1px solid dodgerblue;
+border-radius: 6px;
+font-size: 14px;
+background-color: white;
+color: black;
+height: 40px;
+width: 100%;
+box-sizing: border-box;
+}
+.booking-body .booking-container textarea {
+padding: 10px; /* Reduced padding for consistency */
+border: 1px solid dodgerblue;
+border-radius: 6px;
+font-size: 14px;
+background-color: white;
+color: black;
+min-height: 80px;
+width: 100%;
+resize: vertical;
+box-sizing: border-box;
+margin-bottom: 10px;
+}
+.booking-body .booking-container input::placeholder, textarea::placeholder {
+color: black;
+}
+/* Common focus styles for all interactive form elements */
+.booking-body .booking-container input:focus, select:focus, textarea:focus {
+outline: none;
+border-color: #3b82f6;
+box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+}
+.booking-body .booking-container .textarea-full {
+grid-column: 1 / -1; /* This will make it span the entire grid regardless of column count */
+}
+.booking-body .booking-container .submit-row {
+display: flex;
+justify-content: flex-end;
+margin-top: 20px;
+}
+.booking-body .booking-container .btn-submit {
+background-color: dodgerblue;
+color: #fff;
+padding: 12px 28px;
+border: none;
+border-radius: 8px;
+font-size: 16px;
+cursor: pointer;
+transition: background-color 0.3s;
+}
+.booking-body .booking-container .btn-submit:hover {
+background-color: #3b82f6;
+}
+.booking-error-message {
+color: red;
+font-size: 0.85em;
+margin-top: 5px;
+display: block;
+}
+.booking-body div.note-container {
+border-left: 4px solid #F6AD55;
+background-color: #FEF3C7;
+padding: 1.25rem;
+margin: 1rem 0;
+border-radius: 0.75rem;
+box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+transition: transform 0.2s ease-in-out;
+display: flex;
+align-items: flex-start;
+gap: 1.5rem;
+}
+.booking-body div.note-container:hover {
+transform: translateY(-4px);
+}
+.booking-body .note-icon {
+width: 2rem;
+height: 2rem;
+color: #F6AD55;
+flex-shrink: 0;
+}
+.booking-body .note-content {
+display: flex;
+flex-direction: column;
+gap: 0.5rem;
+}
+.booking-body .note-content h3 {
+margin-top: 0;
+margin-bottom: 0.25rem;
+color: #78350F;
+font-size: 1.25rem;
+font-weight: 700;
+}
+.booking-body .note-content h4 {
+margin-top: 0;
+color: #78350F;
+font-size: 1rem;
+font-weight: 600;
+}
+.booking-body .note-content p {
+color: #78350F;
+font-size: 0.95rem;
+font-weight: 500;
+line-height: 1.5rem;
+margin: 0;
+}
+/* New CSS class for hiding elements */
+.hidden {
+display: none;
+}
+@media (max-width: 768px) {
+.booking-body .booking-container .form-grid {
+grid-template-columns: 1fr;
+}
+.booking-body .booking-container .textarea-full {
+grid-column: span 1;
+}
+.booking-body .booking-container .submit-row {
+justify-content: center;
+}
+/* Make button full width on mobile */
+.booking-body .booking-container .btn-submit {
+width: 100%;
+}
+}
+</style>
+</head>
+<body class="booking-body">
+    <div class="booking-container"><h2>Book Your Vehicle</h2>
+        <form action="/submit_booking" method="post" id="bookingForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" value="{{ user.fullName }}" readonly>
+                    <span class="booking-error-message" id="fullNameError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="contactNumber">Phone</label>
+                    <input type="number" id="contactNumber" name="contactNumber" value="{{ user.phone }}" readonly>
+                    <span class="booking-error-message" id="contactNumberError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="mainVehicleType">Select Vehicle Type</label>
+                    <select id="mainVehicleType" name="mainVehicleType" required>
+                        <option value="" disabled {% if not vehicle_type %}selected{% endif %} hidden>-- Select Vehicle Type --</option>
+                        {% for type in vehicles.keys() %}
+                        <option value="{{ type }}" {% if vehicle_type == type %}selected{% endif %}>{{ type }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group" id="dynamicVehicleCategoryGroup">
+                    <label for="dynamicVehicleCategory">Select Vehicle Category</label>
+                    <select id="dynamicVehicleCategory" name="vehicleCategory"></select>
+                </div>
+                <div class="form-group" id="dynamicVehicleModelGroup">
+                    <label for="dynamicVehicleModel">Select Vehicle Model</label>
+                    <select id="dynamicVehicleModel" name="vehicleModel"></select>
+                </div>
+                <div class="form-group">
+                    <label for="pickupDate">Pick-up Date</label>
+                    <input type="date" id="pickupDate" name="pickupDate" required>
+                    <span class="booking-error-message" id="pickupDateError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="dropoffDate">Drop-off Date</label>
+                    <input type="date" id="dropoffDate" name="dropoffDate" required>
+                    <span class="booking-error-message" id="dropoffDateError"></span>
+                </div>
+                    <div class="form-group hidden" id="pickupTimeGroup">
+                    <label for="pickupTime">Pick-up Time</label>
+                    <input type="time" id="pickupTime" name="pickupTime">
+                    <span class="booking-error-message" id="pickupTimeError"></span>
+                </div>
+                    <div class="form-group hidden" id="dropoffTimeGroup">
+                    <label for="dropoffTime">Drop-off Time</label>
+                    <input type="time" id="dropoffTime" name="dropoffTime">
+                    <span class="booking-error-message" id="timeDifferenceError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="placeSelect">Place</label>
+                    <select id="placeSelect" name="placeSelect" required>
+                        <option value="" disabled selected hidden> -- Choose an Option --</option>
+                        <option value="inside">Inside Valley</option>
+                        <option value="outside">Outside Valley</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="driverOption">Driver</label>
+                    <select id="driverOption" name="driverOption" required>
+                        {% if vehicle_type in ['Bike', 'Scooter'] %}
+                        <option value="without-driver" selected>Without Driver</option>
+                        {% else %}
+                        <option value="" disabled selected hidden> -- Choose an Option --</option>
+                        <option value="with-driver">With Driver</option>
+                        <option value="without-driver">Without Driver</option>
+                        {% endif %}
+                    </select>
+                </div>
+                <div class="form-group" id="licenseGroup" {% if driver_option == 'without-driver' %}{% endif %}>
+                    <label for="licenseNumber">License No.</label>
+                    {% if user.licenseno and user.licenseno != "None" %}
+                    <input type="text" id="licenseNumber" name="licenseNumber" value="{{ user.licenseno }}" required>
+                    {% else %}
+                    <input type="text" id="licenseNumber" name="licenseNumber" placeholder="Enter license number" pattern="^[A-Za-z0-9-]+$" required>
+                    {% endif %}
+                    <span class="booking-error-message" id="licenseNumberError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod" name="paymentMethod" required>
+                        <option value="" disabled selected hidden>-- Select Payment Method --</option>
+                        <option value="cash">Cash ( Others Coming Soon )</option>
+                    </select>
+                </div>
+                <div class="form-group" id="cardNumberGroup">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" name="cardNumber" placeholder="Enter card number" pattern="^[0-9]{13,19}$">
+                    <span class="booking-error-message" id="cardNumberError"></span>
+                </div>
+                <div class="form-group" id="onlineOptionsGroup">
+                    <label for="onlineOption">Choose Online Payment</label>
+                    <select id="onlineOption" name="onlineOption">
+                        <option value="" disabled selected hidden>-- Select Online Platform --</option>
+                        <option value="esewa">eSewa</option>
+                        <option value="khalti">Khalti</option>
+                        <option value="mobile-banking">Mobile Banking</option>
+                    </select>
+                </div>
+                <div class="form-group textarea-full">
+                    <label for="notes">Additional Notes (Optional)</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Any special requests or instructions?"></textarea>
+                </div>
+            </div>
+            <div class="note-container">
+                <svg class="note-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                </svg>
+            <div class="note-content">
+            <h3>Important Notes:</h3>
+            <p>Please read the following notes carefully before confirming your booking:</p>
+            <h4>Driver Daily Cost</h4>
+            <p>
+            - Inside valley: NPR 800<br>
+            - Outside valley: NPR 1500 </p>
+            </div>
+            </div>
+            <div class="submit-row">
+            <button class="btn-submit" type="submit">Confirm Booking</button>
+            </div>
+        </form>
+    </div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    // Data passed from Flask backend and converted to a JavaScript object
+    const vehicleDataStr = '{{vehicles|tojson|safe }}';
+    vehicleData=JSON.parse(vehicleDataStr)
+    const initialVehicleType = "{{ vehicle_type }}";
+    const initialVehicleCategory = "{{ vehicle_category }}";
+    const initialVehicleModel = "{{ vehicle_model }}";
+
+    // Get all necessary DOM elements
+    const formElements = {
+        mainVehicleType: document.getElementById('mainVehicleType'),
+        dynamicVehicleCategory: document.getElementById('dynamicVehicleCategory'),
+        dynamicVehicleModel: document.getElementById('dynamicVehicleModel'),
+        driverOption: document.getElementById('driverOption'),
+        licenseGroup: document.getElementById('licenseGroup'),
+        pickupDateInput: document.getElementById('pickupDate'),
+        dropoffDateInput: document.getElementById('dropoffDate'),
+        pickupTimeGroup: document.getElementById('pickupTimeGroup'),
+        dropoffTimeGroup: document.getElementById('dropoffTimeGroup'),
+        pickupTimeInput: document.getElementById('pickupTime'),
+        dropoffTimeInput: document.getElementById('dropoffTime'),
+        paymentMethod: document.getElementById('paymentMethod'),
+        onlineOptionsGroup: document.getElementById('onlineOptionsGroup'),
+        cardNumberGroup: document.getElementById('cardNumberGroup'),
+        bookingForm: document.getElementById('bookingForm'),
+        dropoffDateError: document.getElementById('dropoffDateError')
+    };
+
+    const dynamicGroups = {
+        category: document.getElementById('dynamicVehicleCategoryGroup'),
+        model: document.getElementById('dynamicVehicleModelGroup')
+    };
+
+    /**
+     * Handles the population of the category and model dropdowns based on the selected vehicle type.
+     * @param {string} [selectedType=null] - The vehicle type to handle. If null, it uses the current value of the mainVehicleType dropdown.
+     */
+    const handleVehicleTypeChange = (selectedType = null) => {
+        const type = selectedType || formElements.mainVehicleType.value;
+        const categories = {};
+
+        // Aggregate vehicles by category for the selected vehicle type
+        if (type && vehicleData[type]) {
+            vehicleData[type].forEach(vehicle => {
+                const category = vehicle.vehicle_category || 'Other';
+                if (!categories[category]) {
+                    categories[category] = [];
+                }
+                categories[category].push(vehicle);
+            });
+        }
+
+        // Reset dropdowns and hide dynamic groups
+        formElements.dynamicVehicleCategory.innerHTML = '';
+        formElements.dynamicVehicleModel.innerHTML = '';
+        dynamicGroups.category.style.display = 'none';
+        dynamicGroups.model.style.display = 'none';
+
+        if (Object.keys(categories).length > 1) {
+            // This vehicle type has multiple categories (e.g., Car)
+            dynamicGroups.category.style.display = 'block';
+            formElements.dynamicVehicleCategory.innerHTML = '<option value="" disabled selected hidden>-- Select Category --</option>';
+            for (const category in categories) {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                formElements.dynamicVehicleCategory.appendChild(option);
+            }
+            // Set initial value if available
+            if (initialVehicleCategory && categories.hasOwnProperty(initialVehicleCategory)) {
+                formElements.dynamicVehicleCategory.value = initialVehicleCategory;
+            }
+            handleCategoryChange(formElements.dynamicVehicleCategory.value);
+        } else if (Object.keys(categories).length === 1) {
+            // This vehicle type has no sub-categories (e.g., Bike, Scooter)
+            const category = Object.keys(categories)[0];
+            dynamicGroups.model.style.display = 'block';
+            formElements.dynamicVehicleModel.innerHTML = '<option value="" disabled selected hidden>-- Select Model --</option>';
+            categories[category].forEach(vehicle => {
+                const option = document.createElement('option');
+                option.value = vehicle.model;
+                option.textContent = vehicle.model;
+                if (initialVehicleModel && initialVehicleModel === vehicle.model) {
+                    option.selected = true;
+                }
+                formElements.dynamicVehicleModel.appendChild(option);
+            });
+        }
+        handleDriverOption();
+    };
+
+    /**
+     * Handles the population of the model dropdown based on the selected category.
+     * @param {string} [selectedCategory=null] - The vehicle category to handle. If null, it uses the current value of the dynamicVehicleCategory dropdown.
+     */
+    const handleCategoryChange = (selectedCategory = null) => {
+        const type = formElements.mainVehicleType.value;
+        const category = selectedCategory || formElements.dynamicVehicleCategory.value;
+
+        formElements.dynamicVehicleModel.innerHTML = '';
+        dynamicGroups.model.style.display = 'none';
+
+        if (type && category) {
+            dynamicGroups.model.style.display = 'block';
+            formElements.dynamicVehicleModel.innerHTML = '<option value="" disabled selected hidden>-- Select Model --</option>';
+            const vehicles = vehicleData[type].filter(v => (v.vehicle_category || 'Other') === category);
+            vehicles.forEach(vehicle => {
+                const option = document.createElement('option');
+                option.value = vehicle.model;
+                option.textContent = vehicle.model;
+                if (initialVehicleModel && initialVehicleModel === vehicle.model) {
+                    option.selected = true;
+                }
+                formElements.dynamicVehicleModel.appendChild(option);
+            });
+        }
+    };
+
+    /**
+     * Updates the driver option dropdown and license group visibility based on the vehicle type.
+     */
+    const handleDriverOption = () => {
+        const vehicleTypeValue = formElements.mainVehicleType.value;
+        const driverSelectOptions = formElements.driverOption.querySelectorAll('option');
+
+        driverSelectOptions.forEach(option => {
+            option.disabled = false;
+            option.style.display = 'block';
+        });
+
+        if (vehicleTypeValue === 'Bike' || vehicleTypeValue === 'Scooter') {
+            formElements.driverOption.value = 'without-driver';
+            driverSelectOptions.forEach(option => {
+                option.disabled = (option.value === 'with-driver');
+                option.style.display = (option.value === 'with-driver') ? 'none' : 'block';
+            });
+        }
+        handleLicenseGroupVisibility();
+    };
+
+    /**
+     * Toggles the license form group visibility based on the selected driver option.
+     */
+    const handleLicenseGroupVisibility = () => {
+        const driverValue = formElements.driverOption.value;
+        const licenseInput = document.getElementById('licenseNumber');
+        if (driverValue === 'without-driver') {
+            formElements.licenseGroup.style.display = 'block';
+            if (licenseInput) { // Add a check to prevent errors if the element doesn't exist
+                licenseInput.setAttribute('required', '');
+            }
+        } else {
+            formElements.licenseGroup.style.display = 'none';
+            if (licenseInput) {
+                licenseInput.removeAttribute('required');
+            }
+        }
+    };
+
+    /**
+     * Updates the visibility of payment options based on the selected payment method.
+     */
+    const handlePaymentOption = () => {
+        const paymentValue = formElements.paymentMethod.value;
+        formElements.onlineOptionsGroup.style.display = 'none';
+        formElements.cardNumberGroup.style.display = 'none';
+
+        if (paymentValue === 'card') {
+            formElements.cardNumberGroup.style.display = 'block';
+        } else if (paymentValue === 'online') {
+            formElements.onlineOptionsGroup.style.display = 'block';
+        }
+    };
+
+    /**
+     * Handles the visibility of time fields based on whether pickup and drop-off dates are the same.
+     */
+    const handleTimeVisibility = () => {
+        const pickupDate = formElements.pickupDateInput.value;
+        const dropoffDate = formElements.dropoffDateInput.value;
+        const isSameDay = pickupDate && dropoffDate && pickupDate === dropoffDate;
+
+        formElements.pickupTimeGroup.classList.toggle('hidden', !isSameDay);
+        formElements.dropoffTimeGroup.classList.toggle('hidden', !isSameDay);
+    };
+
+    /**
+     * Sets up the initial state of the form on page load.
+     */
+    const initializeForm = () => {
+        if (initialVehicleType) {
+            formElements.mainVehicleType.value = initialVehicleType;
+            handleVehicleTypeChange(initialVehicleType);
+        }
+
+        // Set min date for date inputs to prevent selecting past dates
+        const today = new Date().toISOString().split('T')[0];
+        formElements.pickupDateInput.setAttribute('min', today);
+        formElements.dropoffDateInput.setAttribute('min', today);
+
+        // Call initial handlers
+        handleDriverOption();
+        handlePaymentOption();
+        handleTimeVisibility();
+    };
+
+    /**
+     * Validates the form before submission.
+     * @param {Event} event - The form submission event.
+     */
+    const validateForm = (event) => {
+        const pickupDate = new Date(formElements.pickupDateInput.value);
+        const dropoffDate = new Date(formElements.dropoffDateInput.value);
+
+        // Clear previous errors
+        formElements.dropoffDateError.textContent = '';
+
+        if (dropoffDate < pickupDate) {
+            event.preventDefault(); // Stop form submission
+            formElements.dropoffDateError.textContent = "Drop-off date cannot be earlier than the pick-up date.";
+        }
+    };
+
+    // --- Event Listeners ---
+    formElements.mainVehicleType.addEventListener('change', () => handleVehicleTypeChange());
+    formElements.dynamicVehicleCategory.addEventListener('change', () => handleCategoryChange());
+    formElements.driverOption.addEventListener('change', handleLicenseGroupVisibility);
+    formElements.paymentMethod.addEventListener('change', handlePaymentOption);
+    formElements.bookingForm.addEventListener('submit', validateForm);
+
+    formElements.pickupDateInput.addEventListener('change', () => {
+        formElements.dropoffDateInput.min = formElements.pickupDateInput.value;
+        // If drop-off date is now invalid, reset it
+        if (formElements.dropoffDateInput.value && formElements.dropoffDateInput.value < formElements.pickupDateInput.value) {
+            formElements.dropoffDateInput.value = formElements.pickupDateInput.value;
+        }
+        handleTimeVisibility();
+    });
+
+    formElements.dropoffDateInput.addEventListener('change', handleTimeVisibility);
+
+    // Initial setup on page load
+    initializeForm();
+});
+</script>
+</body>
+</html>
+{% endblock content %}

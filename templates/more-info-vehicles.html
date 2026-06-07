@@ -1,0 +1,299 @@
+{% extends "master.html" %}
+{% block title %}{{ vehicle_type }}s Page{% endblock title %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="Explore Ashwanika Mobility's diverse fleet of vehicles, including bikes, scooters, cars, vans, and minibuses for every journey.">
+    <meta name="keywords" content="vehicles, bike, scooter, car, van, minibus, Ashwanika Mobility, rental, fleet">
+    <meta charset="UTF-8">
+    <title>{{ vehicle_type }}s Page</title>
+    <style>
+        .vehicles-more-info {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #4a5568;
+            padding-top: 40px;
+        }
+        .vehicles-more-info .page-header {
+            text-align: center;
+            margin: auto;
+            margin-bottom: 40px;
+            max-width: 1350px;
+        }
+        .vehicles-more-info .page-header h1 {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .vehicles-more-info .category-section {
+            text-align: center;
+            margin: auto;
+            margin-bottom: 40px;
+            max-width: 1350px;
+        }
+        .vehicles-more-info .category-section h2 {
+            font-size: 2em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        .vehicles-more-info .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            justify-content: center;
+            max-width: 1250px;
+            margin: auto;
+        }
+        .vehicles-more-info .card {
+            background-color: whitesmoke;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding:30px;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .vehicles-more-info .card:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+            height: auto;
+            overflow: visible;
+        }
+        .vehicles-more-info .card img {
+            max-width: 240px;
+            min-height: 100px;
+            max-height: 120px;
+            width: 210px;
+            height: auto;
+            object-fit: contain;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .vehicles-more-info .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .vehicles-more-info .card .hidden-content {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.4s ease-in-out, max-height 0.4s ease-in-out;
+            width: 100%;
+            color: #666;
+            font-size: 0.95em;
+            text-align: justify;
+            padding: 0 30px;
+            box-sizing: border-box;
+            margin: auto;
+        }
+        .vehicles-more-info .card:hover .hidden-content {
+            opacity: 1;
+            max-height: 1000px; /* Large value for smooth transition */
+        }
+        .vehicles-more-info .card .btn {
+            background-color: rebeccapurple;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 180px;
+            text-align: center;
+        }
+        .vehicles-more-info .card .btn:hover {
+            background-color: rgb(150, 108, 192);
+        }
+        .vehicles-more-info .card .btn::after {
+            content: "\1F4C6";
+            margin-left: 8px;
+            font-size: 1.2em;
+            line-height: 1;
+        }
+
+        .vehicles-more-info .spacer {
+            height: 80px; 
+            background-color: transparent;
+        }
+
+
+        .vehicles-more-info .section.categories {
+            margin-top: 100px;
+            margin-bottom: 100px;
+        }
+
+        .vehicles-more-info .vehicle-categories-section {
+            margin-left: 40px;
+            margin-right: 40px;
+        }
+        .vehicles-more-info .category-header-content h1 {
+            font-size: 2.25rem;
+        }
+
+        /* Media Queries for smaller screens */
+
+        @media (max-width: 768px) {
+            .vehicles-more-info .section .grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .vehicles-more-info{
+                padding: 10px;
+            }
+            .vehicles-more-info .section .grid {
+                grid-template-columns: 1fr; /* Stack cards vertically on very small screens */
+            }
+            .vehicles-more-info .section .grid .card {
+                padding: 15px;
+            }
+            .vehicles-more-info .section .grid .card img {
+                height: 120px;
+            }
+            .vehicles-more-info .section .grid .btn {
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .vehicles-more-info .vehicle-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="vehicles-more-info">
+    <div class="container">
+        <div class="page-header">
+            <h1>{{ vehicle_type | capitalize }}</h1>
+        </div>
+
+        {% if categorized_vehicles %}
+            {% for category, vehicles_list in categorized_vehicles.items() %}
+                <div class="category-section">
+                    <h2>{{ category | capitalize }} {{ vehicle_type | capitalize }}s</h2>
+                    <div class="vehicle-grid">
+                        {% for vehicle in vehicles_list %}
+                            <div class="card">
+                                <img src="{{ url_for('static', filename='images/images/' + vehicle.model + '.png') }}" alt="{{ vehicle.model }} image" height="auto" width="auto">
+                                <div class="card-title">{{ vehicle.model }}</div><br>
+                                <div class="hidden-content">
+                                    <p><b>Fuel Type:</b> {{ vehicle.fueltype }}</p>
+                                    <p><b>Price per day:</b> ₹{{ vehicle.priceperday }}</p>
+                                    <p><b>Seats:</b> Maximum {{ vehicle.seats }} Seats</p>
+                                    <p><b>Status:</b> {{ vehicle.status }}</p>
+                                    <p><b>Color:</b> {{ vehicle.color }}</p>
+                                    <p><b>Year:</b> {{ vehicle.year }}</p>
+                                    {% if vehicle.features and vehicle.features != "" %}
+                                        <p><b>Features:</b> {{ vehicle.features }}</p>
+                                    {% endif %}
+                                </div>
+                                <a href="{{ url_for('booking', vehicle_type=vehicle.type, vehicle_category=vehicle.vehicle_category, vehicle_model=vehicle.model) }}" class="booking-info" aria-label="Book a {{ vehicle.model }} now">
+                                    <button class="btn">Book Now</button>
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="vehicle-grid">
+                {% for vehicle in vehicles %}
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='images/images/' + vehicle.model + '.png') }}" alt="{{ vehicle.model }} image" height="auto" width="auto">
+                        <div class="card-title">{{ vehicle.model }}</div><br>
+                        <div class="hidden-content">
+                            <p><b>Fuel Type:</b> {{ vehicle.fueltype }}</p>
+                            <p><b>Price per day:</b> ₹{{ vehicle.priceperday }}</p>
+                            <p><b>Seats:</b> Maximum {{ vehicle.seats }} Seats</p>
+                            <p><b>Status:</b> {{ vehicle.status }}</p>
+                            <p><b>Color:</b> {{ vehicle.color }}</p>
+                            <p><b>Year:</b> {{ vehicle.year }}</p>
+                            {% if vehicle.features and vehicle.features != "" %}
+                                <p><b>Features:</b> {{ vehicle.features }}</p>
+                            {% endif %}
+                        </div>
+                        <a href="{{ url_for('booking', vehicle_type=vehicle_type, vehicle_model=vehicle.model) }}" class="booking-info" aria-label="Book a {{ vehicle.model }} now">
+                            <button class="btn">Book Now</button>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="spacer"></div>
+
+<div class="section categories">
+    <div class="vehicles-section-categories">
+        <div class="category-container category-header-content">
+            <h1>Explore Our Other Vehicle Categories!</h1>
+            <p>Find the perfect ride for your journey.</p>
+            <div class="category-grid">
+                {% set all_vehicle_types = ['Bike', 'Scooter', 'Car', 'Van', 'Minibuses'] %}
+                {% set is_known_type = vehicle_type in all_vehicle_types %}
+                {% set other_vehicle_types = all_vehicle_types|select('ne', vehicle_type)|list %}
+                
+                {% for vehicle_type_option in other_vehicle_types %}
+                    <article class="category-card">
+                        <div class="icon-wrapper">
+                            {% if vehicle_type_option == 'Bike' or vehicle_type_option == 'Scooter' %}
+                                <i class="fas fa-motorcycle fa-icon" aria-hidden="true"></i>
+                            {% elif vehicle_type_option == 'Car' %}
+                                <i class="fas fa-car fa-icon" aria-hidden="true"></i>
+                            {% elif vehicle_type_option == 'Van' or vehicle_type_option == 'Minibuses' %}
+                                <i class="fas fa-shuttle-van fa-icon" aria-hidden="true"></i>
+                            {% endif %}
+                        </div>
+                        <h3>{{ vehicle_type_option }}s </h3>
+                        <p>
+                            {% if vehicle_type_option == 'Bike' %}
+                                Agile rides for urban exploration and quick commutes.
+                            {% elif vehicle_type_option == 'Scooter' %}
+                                Effortless and fun rides for city navigation.
+                            {% elif vehicle_type_option == 'Car' %}
+                                Sedans, SUVs, and more for every travel need and group size.
+                            {% elif vehicle_type_option == 'Van' %}
+                                Spacious options for group travel, events, and larger cargo.
+                            {% elif vehicle_type_option == 'Minibuses' %}
+                                Ideal for large groups, tours, and comfortable long journeys.
+                            {% endif %}
+                        </p>
+                        <a href="{{ url_for('more_info', vehicle_type=vehicle_type_option) }}"><button class="btn-browse">Browse Now</button></a>
+                    </article>
+                {% endfor %}
+
+                    <article class="category-card">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-question-circle fa-icon" aria-hidden="true"></i>
+                        </div>
+                        <h3>Other Vehicles</h3>
+                        <p>Didn't find what you were looking for? Explore our entire fleet.</p>
+                        <a href="{{ url_for('vehicles') }}"><button class="btn-browse">Browse All</button></a>
+                    </article>
+            </div>
+        </div>
+    </div>      
+</div>
+
+    </div>
+</body>
+</html>
+{% endblock content %}

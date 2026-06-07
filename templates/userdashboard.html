@@ -1,0 +1,131 @@
+{% set hide_layout_parts = True %}
+{% extends "master.html" %}
+{% block title%} dashboard {%endblock%}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="User dashboard for Ashwanika Mobility. View bookings, manage profile, and access support.">
+    <meta name="keywords" content="dashboard, bookings, Ashwanika Mobility, car rental, bike rental, user profile, support">
+    <title>Dashboard - Ashwanika Mobility</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="user-dashboard-body">
+    <div class="dashboard-container">
+        <aside class="dashboard-sidebar">
+            <div class="user-info">
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+                <div class="user-name">{{user.fullName}}</div>
+                <div class="user-email">{{user.email}}</div>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item" data-page="home"><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item active"><a href="userdashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li class="nav-item"><a href="my-bookings"><i class="fas fa-book"></i> My Bookings</a></li>
+                <li class="nav-item"><a href="{{ url_for('my_payments') }}"><i class="fas fa-credit-card"></i> My Payments</a></li>
+                <li class="nav-item"><a href="profile-settings"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+                <li class="nav-item"><a href="payment-methods"><i class="fas fa-credit-card"></i> Payment Methods</a></li>
+                <li class="nav-item"><a href="notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li class="nav-item"><a href="help-support"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+                <li class="nav-item"><a href="{{ url_for('logout')}}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-content">
+            <header class="dashboard-header">
+                Welcome back, {{user.fullName}}!
+            </header>
+
+            <h1 class="dashboard-content-title">Dashboard</h1>
+
+            <div class="dashboard-stats-grid">
+                <div class="dashboard-stat-card">
+                    <div class="icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="label">ACTIVE BOOKINGS</div>
+                    <div class="value">{{ stats.active_bookings }}</div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <div class="icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="label">UPCOMING BOOKINGS</div>
+                    <div class="value">{{ stats.upcoming_bookings }}</div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <div class="icon"><i class="fas fa-history"></i></div>
+                    <div class="label">PAST BOOKINGS</div>
+                    <div class="value">{{ stats.past_bookings }}</div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <div class="icon"><i class="fas fa-money-bill-wave"></i></div>
+                    <div class="label">TOTAL SPENT</div>
+                    <div class="value">NPR {{ '{:,.0f}'.format(stats.total_spent) }}</div>
+                </div>
+            </div>
+
+            <h2 class="text-xl font-semibold mb-4 text-gray-800">Recent Bookings</h2>
+
+            <div class="dashboard-table-container">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>BOOKING ID</th>
+                            <th>VEHICLE</th>
+                            <th>PICK-UP DATE</th>
+                            <th>DROP-OFF DATE</th>
+                            <th>STATUS</th>
+                            <th>AMOUNT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td>{{ booking.id }}</td>
+                            <td>{{ booking.vehiclemodel }}</td>
+                            <td>{{ booking.pickupdate.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ booking.dropoffdate.strftime('%Y-%m-%d') }}</td>
+                            <td>
+                                {% if booking.status == 'Active' %}
+                                    <span class="status-badge active">Active</span>
+                                {% elif booking.status == 'Completed' %}
+                                    <span class="status-badge completed">Completed</span>
+                                {% elif booking.status == 'Cancelled' %}
+                                    <span class="status-badge cancelled">Cancelled</span>
+                                {% else %}
+                                    <span class="status-badge">{{ booking.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>NPR {{ '{:,.0f}'.format(booking.total_cost) }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-gray-500">No recent bookings found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="quick-actions-title">Quick Actions</h2>
+            <div class="quick-actions-grid">
+                <a href="booking" class="quick-action-card">
+                    <div class="icon"><i class="fas fa-plus-circle"></i></div>
+                    <div class="label">NEW BOOKING</div>
+                </a>
+                <a href="profile-settings" class="quick-action-card">
+                    <div class="icon"><i class="fas fa-user-cog mr-3"></i></div>
+                    <div class="label">MANAGE PROFILE</div>
+                </a>
+                <a href="help-support" class="quick-action-card">
+                    <div class="icon"><i class="fas fa-headset"></i></div>
+                    <div class="label">CONTACT SUPPORT</div>
+                </a>
+            </div>
+            </main>
+    </div>
+</body>
+</html>
+
+{% endblock %}

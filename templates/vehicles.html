@@ -1,0 +1,52 @@
+{%extends "master.html" %}
+{% block title %}vehicles{% endblock title %} 
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="Explore Ashwanika Mobility's diverse fleet of vehicles, including bikes, scooters, cars, vans, and minibuses for every journey.">
+    <meta name="keywords" content="vehicles, bike, scooter, car, van, minibus, Ashwanika Mobility, rental, fleet">
+    <meta charset="UTF-8">
+    <title>Vehicles Page</title>
+</head>
+<body class="vehicles">
+    <div class="vehicles-body"> 
+    <!-- Header Section -->
+    <div class="section-row">
+        <div class="textcolumn">
+            <h1>Discover Your Perfect Mobility Solution</h1>
+            <p>
+                Ashwanika Mobility offers a wide range of well-maintained vehicles, 
+                from two-wheelers to luxury cars and group transport. Our fleet ensures comfort, reliability, 
+                and modern features for a smooth and memorable journey.
+            </p>
+        </div>
+        <div class="imagecolumn">
+            <img src="{{ url_for('static',filename='images/vehicle.png')}}" alt="Vehicle image" height="auto" width="auto">
+        </div>
+    </div>
+
+    <!-- Vehicle Types Section -->
+    <div class="vehicle-grid-intro">
+        <h1>Our Diverse Fleet at a Glance</h1>
+        <p>
+            Browse through our popular vehicle categories. Each option is carefully selected to offer you the best in comfort, performance, and reliability.
+        </p>
+    </div>
+    <div class="vehicle-gridsection">
+        {% for type in vehicle_types %}
+        <div class="vehicle-box"> 
+            <img src="{{ url_for('static', filename='images/' + type.lower() + '.png')}}" alt="{{ type }} image" height="auto" width="auto">
+            <label> <b>{{ type.capitalize() }}</b> </label>
+            <a href="{{ url_for('more_info', vehicle_type=type) }}" class="more-info-link"> 
+                <button class="more-info-btn">More Info</button>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    </div>
+
+</body>
+</html>
+{%endblock content %}

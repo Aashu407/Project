@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Configure system-wide operational parameters and settings for Ashwanika Mobility Admin.">
+    <meta name="keywords" content="Ashwanika Mobility, admin, system settings, configuration, booking, security, notifications">
+    <title>System Settings - Ashwanika Mobility Admin</title>
+    <!-- Google Fonts - Inter for a clean look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Tailwind CSS CDN (Optional, but useful for quick prototyping) -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admincss.css')}}"> 
+</head>
+<body class="admin-body">
+
+    <div class="admin-dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-dashboard-sidebar">
+            <div class="admin-profile-summary">
+                <div class="admin-avatar">
+                    <i class="fas fa-user-shield"></i> <!-- Admin specific icon -->
+                </div>
+                <div class="admin-info">
+                    <p class="admin-name">ID:{{admin.accountid}}</p>
+                    <p class="admin-email">{{admin.email}}</p>
+                </div>
+            </div>
+
+            <nav class="admin-sidebar-nav">
+                <ul>
+                    <li><a href="{{url_for('admin_dashboard')}}" class="admin-sidebar-nav-link " data-page="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="{{url_for('admin_managevehicles')}}" class="admin-sidebar-nav-link" data-page="manage-vehicles"><i class="fas fa-car-alt"></i> Manage Vehicles</a></li>
+                    <li><a href="{{url_for('admin_managebooking')}}" class="admin-sidebar-nav-link" data-page="manage-bookings"><i class="fas fa-clipboard-list"></i> Manage Bookings</a></li>
+                    <li><a href="{{url_for('admin_manageuser')}}" class="admin-sidebar-nav-link" data-page="manage-users"><i class="fas fa-users"></i> Manage Users</a></li>
+                    <li><a href="{{url_for('admin_managedrivers')}}" class="admin-sidebar-nav-link" data-page="manage-drivers"><i class="fas fa-id-card"></i> Manage Drivers</a></li>
+                    <li><a href="{{url_for('admin_reportsanalytics')}}" class="admin-sidebar-nav-link" data-page="reports"><i class="fas fa-chart-line"></i> Reports & Analytics</a></li>
+                    <li><a href="{{url_for('admin_systemsetting')}}" class="admin-sidebar-nav-link active" data-page="settings"><i class="fas fa-cog"></i> System Settings</a></li>
+                    <li><a href="{{ url_for('admin_logout')}}" class="admin-sidebar-nav-link" data-page="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="admin-dashboard-main-content">
+            <div class="admin-dashboard-header">
+                <h1 class="text-gray-900">System Settings</h1>
+                <p class="welcome-message">Configure system-wide operational parameters.</p>
+            </div>
+
+            <div class="settings-form-container">
+                <form id="systemSettingsForm" method="post" action="{{url_for('admin_systemsetting')}}">
+                    <!-- General Settings Section -->
+                    <div class="settings-section">
+                        <h3><i class="fas fa-cogs mr-2 text-gray-600"></i> General Settings</h3>
+                        <div class="form-group">
+                            <label for="appName">Application Name</label>
+                            <input type="text" id="appName" name="appName" value="Ashwanika Mobility" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="defaultCurrency">Default Currency</label>
+                            <select id="defaultCurrency" name="defaultCurrency" required>
+                                <option value="NPR">NPR - Nepalese Rupee</option>
+                                <option value="USD">USD - United States Dollar</option>
+                                <option value="EUR">EUR - Euro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Support Email</label>
+                            <input type="email" id="contactEmail" name="contactEmail" value="ashwanikamobility@gmail.com" required readonly>
+                        </div>
+                    </div>
+
+                   <div class="settings-section">
+                        <h3><i class="fas fa-shield-alt mr-2 text-gray-600"></i> Security Settings</h3>
+                        <div class="form-group">
+                            <label for="maxUserLoginAttempts">Max User Login Attempts</label>
+                            <input type="number" id="maxUserLoginAttempts" name="maxUserLoginAttempts" value="{{ settings.get('maxUserLoginAttempts', 5) }}" min="1" required>
+                            <small class="text-gray-500 text-sm">Number of failed login attempts for users before they are locked out.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="maxAdminLoginAttempts">Max Admin Login Attempts</label>
+                            <input type="number" id="maxAdminLoginAttempts" name="maxAdminLoginAttempts" value="{{ settings.get('maxAdminLoginAttempts', 3) }}" min="1" required>
+                            <small class="text-gray-500 text-sm">Number of failed login attempts for admins before they are locked out.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="requireStrongPasswords">Require Strong Passwords for Users</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="requireStrongPasswords" name="requireStrongPasswords" {% if settings.get('requireStrongPasswords') %}checked{% endif %}>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Notification Settings Section -->
+                    <div class="settings-section">
+                        <h3><i class="fas fa-bell mr-2 text-gray-600"></i> Notification Settings</h3>
+                        <div class="form-group">
+                            <label for="sendBookingConfirmations">Send Booking Confirmations</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="sendBookingConfirmations" name="sendBookingConfirmations" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                    </div>
+
+                   
+
+                    <button type="submit" class="save-settings-btn">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/adminscript.js') }}"></script>
+
+</body>
+</html>

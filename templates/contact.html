@@ -1,0 +1,88 @@
+{%extends "master.html" %}
+{% block title %}contact{% endblock title %}  
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Contact Us - Ashwanika Mobility</title>
+    <meta name="description" content="Contact Ashwanika Mobility for seamless travel, support, and information about our services and fleet.">
+    <meta name="keywords" content="Ashwanika Mobility, contact, travel, support, fleet, booking, Bharatpur">
+</head>
+<body class="contact">
+<section class="contact-section">
+    <div class="contact-container">
+        <div class="contact-flex">
+           <div class="contact-form">
+                <div class="contact-form-left">
+                    <div class="contact-text">
+                        <h1> Let's Chat </h1>
+                        <p> Ashwanika Mobility prioritizes seamless journeys, peace of mind, and exceptional customer support. 
+                            Our team is always ready to assist with bookings, fleet inquiries, or travel needs, ensuring every experience is smooth, 
+                            effortless, and sophisticated.</p>
+                    </div>    
+
+                </div>
+                
+                <div class="contact-form-right" >
+                    <h1>Contact Us</h1>
+                        <form method="post" action="/submit_contact">
+
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="* your name" required maxlength="20"><br>
+
+                            <label for="company">Company</label>
+                            <input type="text" id="company" name="companyname" placeholder="company name" maxlength="20"><br>
+
+                            <label for="email"> Email</label>
+                            <input type="email" id="email" name="email" placeholder="* your email" required maxlength="50"><br>
+
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="* your phone" required pattern="[0-9]{10}"><br>
+					
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="your message"></textarea><br>
+
+                            <div class="checkbox-container">
+                            <input type="checkbox" id="policy" name="policy" required> 
+                            <label for="policy">I have hereby read and accepted the <a href="policy" >privacy policy</a></label>
+                            </div>
+
+                            <button type="submit" class="button">SUBMIT</button>
+                        </form>
+		        </div>
+	        </div>
+        </div>
+    </div>
+
+    <h2 class="contact-h2">Our contacts</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <img src="https://img.icons8.com/fluency-systems-regular/48/email-open.png" alt="Email Icon" height="auto" width="auto">
+        <h3>Email</h3>
+        <p>ashwanikamobility@gmail.com</p>
+      </div>
+      <div class="contact-item">
+        <img src="https://img.icons8.com/fluency-systems-regular/48/phone.png" alt="Phone Icon" height="auto" width="auto">
+        <h3>Phone</h3>
+        <p> (+977) 9865509407 </p>
+        <p> (+977) 9766621164 </p>
+      </div>
+      <div class="contact-item">
+        <img src="https://img.icons8.com/fluency-systems-regular/48/marker.png" alt="Address Icon" height="auto" width="auto">
+        <h3>Address</h3>
+        <p>MC23+977, Bharatpur 44207</p>
+      </div>
+    </div>
+
+    <div class="map-container">
+        <h3 class="map-header3">Where Are We Located?</h3>
+        <!-- Replace the src below with your actual Google Maps embed link -->
+        <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3531.1279938918453!2d84.43731287494174!3d27.6713325268994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3994fbed791cf2b5%3A0xb1dcbbff176d9939!2sMC23%2B977%2C%20Bharatpur%2044207!5e0!3m2!1sen!2snp!4v1720879441440!5m2!1sen!2snp"  
+        allowfullscreen="" loading="lazy"></iframe>
+    
+    </div>
+</section>
+</body>
+</html>
+{%endblock content %}

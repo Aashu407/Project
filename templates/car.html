@@ -1,0 +1,120 @@
+{%extends "master.html" %}
+{% block title %}vehicles{% endblock title %}  
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cars</title>
+  <meta name="description" content="Browse and rent a variety of cars including city, electric, and premium vehicles for your journey.">
+  <meta name="keywords" content="car rental, city cars, electric cars, premium cars, vehicles, rent a car">
+</head>
+<body>
+  <div class="cars-body">
+    <h1>Cars</h1>
+
+    <!-- Normal / City Cars -->
+    <div class="section">
+      <h2>Normal | City Cars</h2>
+      <div class="grid">
+         {% for car in cars if car.category == 'Normal | City' %}
+                <div class="card">
+                    <img src="{{ url_for('static', filename='images/images/' + car.model + '.png') }}" alt="{{ car.model }} image" height="auto" width="auto">
+                    <div class="card-title">{{ car.model }}</div>
+                    <div class="hidden-content">
+                        <p>Fuel Type: {{ car.fueltype }}</p>
+                        <p>Price per day: ₹{{ car.priceperday }}</p>
+                        <p>Availability: {{ car.status }}</p>
+                        <p>Maximum Rental Time: 7 days</p>
+                        <p>Features: {{car.features}}</p>
+                    </div>
+                    <a href="{{ url_for('booking', vehicle_type='Car', vehicle_category=car.category, vehicle_model=car.model) }}" class="booking-info"><button class="btn">Book Now</button></a>
+                </div>
+                {% endfor %}
+      </div>
+    </div>
+
+    <!-- Electric Cars -->
+    <div class="section">
+      <h2>Electric Cars</h2>
+      <div class="grid">
+        {% for car in cars if car.category == 'Electric' %}
+                <div class="card">
+                    <img src="{{ url_for('static', filename='images/images/' + car.model + '.png') }}" alt="{{ car.model }} image" height="auto" width="auto">
+                    <div class="card-title">{{ car.model }}</div>
+                    <div class="hidden-content">
+                        <p>Fuel Type: {{ car.fueltype }}</p>
+                        <p>Price per day: ₹{{ car.priceperday }}</p>
+                        <p>Availability: {{ car.status }}</p>
+                        <p>Maximum Rental Time: 7 days</p>
+                        <p>Features: {{car.features}}</p>
+                    </div>
+                    <a href="{{ url_for('booking', vehicle_type='Car', vehicle_category=car.category, vehicle_model=car.model) }}" class="booking-info"><button class="btn">Book Now</button></a>
+                </div>
+                {% endfor %}
+      </div>
+    </div>
+
+    <!-- Premium Cars -->
+    <div class="section">
+      <h2>Premium Cars</h2>
+      <div class="grid">
+        {% for car in cars if car.category == 'Premium' %}
+                <div class="card">
+                    <img src="{{ url_for('static', filename='images/images/' + car.model + '.png') }}" alt="{{ car.model }} image" height="auto" width="auto">
+                    <div class="card-title">{{ car.model }}</div>
+                    <div class="hidden-content">
+                        <p>Fuel Type: {{ car.fueltype }}</p>
+                        <p>Price per day: ₹{{ car.priceperday }}</p>
+                        <p>Availability: {{ car.status }}</p>
+                        <p>Maximum Rental Time: 7 days</p>
+                        <p>Features: {{car.features}}</p>
+                    </div>
+                    <a href="{{ url_for('booking', vehicle_type='Car', vehicle_category=car.category, vehicle_model=car.model) }}" class="booking-info"><button class="btn">Book Now</button></a>
+                </div>
+                {% endfor %}
+      </div>
+    </div>
+    <div class="section categories">
+      <div class="vehicle-categories-section" >
+        <div class="category-container category-header-content">
+            <h1>Explore Our Other Vehicle Categories!</h1>
+            <p>Find the perfect ride for your journey.</p>
+            
+            <div class="category-grid">
+                <article class="category-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-motorcycle fa-icon" aria-hidden="true"></i>
+                    </div>
+                    <h3>Bike and Scooter</h3>
+                    <p>Agile rides for urban exploration and quick commutes.</p>
+                    <a href="bike&scooter"><button class="btn-browse">Browse Now</button></a>
+                </article>
+
+                <article class="category-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-car fa-icon" aria-hidden="true"></i>
+                    </div>
+                    <h3>Cars</h3>
+                    <p>Sedans, SUVs, and more for every travel need and group size.</p>
+                    <a href="car"><button class="btn-browse">Browse Now</button></a>
+                </article>
+
+                <article class="category-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-shuttle-van fa-icon" aria-hidden="true"></i>
+                    </div>
+                    <h3>Vans and Minibus</h3>
+                    <p>Spacious options for group travel, events, and larger cargo.</p>
+                    <a href="van&minibus"><button class="btn-browse">Browse Now</button></a>
+                </article>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+{%endblock content %}

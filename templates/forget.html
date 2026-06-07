@@ -1,0 +1,32 @@
+
+{% extends "master.html" %}
+{% block title%} forget {%endblock%}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Forgot Password</title>
+    <meta name="description" content="Reset your password using your email address.">
+    <meta name="keywords" content="forgot password, reset, email, login">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+  <body class="forgot-body">
+    <div class="body">
+      <div class="items">
+        <h2>Forgot Password</h2>
+
+        <form>
+          <div class="input">
+            <i class="fas fa-envelope"></i>
+            <input type="email" name="email" placeholder="Enter your email" required>
+          </div>
+          <button type="submit" class="btwn">Reset Password</button>
+        </form>
+
+        <a href="{{ url_for('login') }}" class="back-link"> ← Back to Login</a>
+      </div>
+    </div>
+  </body>
+</html>
+
+{% endblock %}

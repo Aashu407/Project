@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Dashboard for Ashwanika Mobility - manage drivers, their status, and add new drivers.">
+    <meta name="keywords" content="admin dashboard, Ashwanika Mobility, driver management, driver status, add driver">
+    <title>Manage Drivers - Ashwanika Mobility Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admincss.css')}}">
+</head>
+<body class="admin-body">
+    <div class="admin-dashboard-container">
+        <aside class="admin-dashboard-sidebar">
+            <div class="admin-profile-summary">
+            <div class="admin-avatar">
+            <i class="fas fa-user-shield"></i>
+            </div>
+            <div class="admin-info">
+            <p class="admin-name">ID: {{admin.accountid}}</p>
+            <p class="admin-email">{{admin.email}}</p>
+            </div>
+            </div>
+            <nav class="admin-sidebar-nav">
+                <ul>
+                    <li><a href="{{url_for('admin_dashboard')}}" class="admin-sidebar-nav-link" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="{{url_for('admin_managevehicles')}}" class="admin-sidebar-nav-link" data-page="manage-vehicles"><i class="fas fa-car-alt"></i> Manage Vehicles</a></li>
+                    <li><a href="{{url_for('admin_managebooking')}}" class="admin-sidebar-nav-link" data-page="manage-bookings"><i class="fas fa-clipboard-list"></i> Manage Bookings</a></li>
+                    <li><a href="{{url_for('admin_manageuser')}}" class="admin-sidebar-nav-link" data-page="manage-users"><i class="fas fa-users"></i> Manage Users</a></li>
+                    <li><a href="{{url_for('admin_managedrivers')}}" class="admin-sidebar-nav-link active" data-page="manage-drivers"><i class="fas fa-id-card"></i> Manage Drivers</a></li>
+                    <li><a href="{{url_for('admin_reportsanalytics')}}" class="admin-sidebar-nav-link" data-page="reports"><i class="fas fa-chart-line"></i> Reports & Analytics</a></li>
+                    <li><a href="{{url_for('admin_systemsetting')}}" class="admin-sidebar-nav-link" data-page="settings"><i class="fas fa-cog"></i> System Settings</a></li>
+                    <li><a href="{{ url_for('admin_logout')}}" class="admin-sidebar-nav-link" data-page="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="admin-dashboard-main-content">
+            <div class="admin-dashboard-header">
+                <h1 class="text-gray-900">Manage Drivers</h1>
+                <p class="admin-welcome-message">View, add, and update the status of drivers.</p>
+            </div>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <ul class="flashes">
+                        {% for category, message in messages %}
+                            <li class="{{ category }}">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+            
+            <h2 class="section-title">Add New Driver</h2>
+            <div class="flex justify-start mb-4">
+                <button id="addDriverBtn" class="add-user-btn" onclick="openAddDriverModal()">
+                    <i class="fas fa-user-plus"></i> Add New Driver
+                </button>
+            </div>
+            <h2 class="section-title mt-8">Registered Drivers</h2>
+            <div class="admin-user-management-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Address</th>
+                            <th>License No.</th>
+                            <th>Phone No.</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for driver in drivers %}
+                        <tr>
+                            <td>{{ driver.id }}</td>
+                            <td>{{ driver.name }}</td>
+                            <td>{{ driver.address }}</td>
+                            <td>{{ driver.licenseno }}</td>
+                            <td>{{ driver.phoneno }}</td>
+                            <td>
+                                <span class="status-badge status-{{ driver.status | lower }}">
+                                    {{ driver.status }}
+                                </span>
+                            </td>
+                           <td class="action-buttons">
+                                {% if driver.status == 'Booked' %}
+                                <span class="status-disabled-message" title="Cannot change status. Driver is assigned to an active or upcoming booking.">
+                                    <i class="fas fa-ban"></i> Status Locked
+                                </span>
+                                {% else %}
+                                <button class="change-status-btn" onclick="openUpdateStatusModal('{{ driver.id }}', '{{ driver.status }}', '{{ driver.name }}')">
+                                    <i class="fas fa-sync-alt"></i> Update Status
+                                </button>
+                                <button class="delete-btn" onclick="openDeleteDriverModal('{{ driver.id }}', '{{ driver.name }}')">
+                                    <i class="fas fa-trash-alt"></i> Delete
+                                </button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    
+    <div id="addDriverModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeAddDriverModal()">❌</span>
+            <h2>Add New Driver</h2>
+            <form id="addDriverForm" class="modal-form" action="{{ url_for('add_new_driver') }}" method="post">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" name="address" placeholder="Enter address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="licenseno">License No.</label>
+                        <input type="text" id="licenseno" name="licenseno" placeholder="Enter license no." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneno">Phone No.</label>
+                        <input type="tel" id="phoneno" name="phoneno" placeholder="Enter phone no." required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="closeAddDriverModal()">Cancel</button>
+                    <button type="submit" class="save-btn">Add Driver</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="updateStatusModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeUpdateStatusModal()">❌</span>
+            <h2>Update Driver Status</h2>
+            <form id="updatestatusForm" class="modal-form"  method="post">
+                <div class="form-group">
+                    <label for="modal-driver-name">Driver Name</label>
+                    <input type="text" id="modal-driver-name" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="new_status">New Status</label>
+                    <select id="new_status" name="new_status" class="status-select">
+                        <option value="Available">Available</option>
+                        <option value="On Leave">On Leave</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Booked" disabled>Booked</option>
+                    </select>
+                </div>
+                <input type="hidden" name="driver_id" id="modal-driver-id">
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="closeUpdateStatusModal()">Cancel</button>
+                    <button type="submit" class="save-btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- New Delete Confirmation Modal -->
+    <div id="deleteDriverModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeDeleteDriverModal()">❌</span>
+            <h2 class="text-xl font-bold mb-4 text-red-600">Confirm Deletion</h2>
+            <p class="mb-6">Are you sure you want to delete <span id="delete-driver-name" class="font-semibold"></span>? This action cannot be undone.</p>
+            <form id="deleteDriverForm" class="modal-form" method="post">
+                <input type="hidden" name="driver_id" id="delete-driver-id">
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="closeDeleteDriverModal()">Cancel</button>
+                    <button type="submit" class="delete-btn">Confirm Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarLinks = document.querySelectorAll('.admin-sidebar-nav-link');
+            const currentPageIdentifier = 'manage-drivers';
+            sidebarLinks.forEach(link => {link.classList.remove('active');
+            if (link.dataset.page === currentPageIdentifier) {
+                link.classList.add('active');
+            }
+        });
+        // Add Driver Modal Logic
+        const addDriverModal = document.getElementById('addDriverModal');
+        window.openAddDriverModal = function() {
+            addDriverModal.style.display = 'flex';
+        };
+        window.closeAddDriverModal = function() {
+            addDriverModal.style.display = 'none';
+        };
+        // ADDED: Logic for the new "Update Status" modal
+        const updateStatusModal = document.getElementById('updateStatusModal');
+        window.openUpdateStatusModal = function(driverId, currentStatus, driverName) {
+            const form = document.getElementById('updatestatusForm');
+            const driverNameInput = document.getElementById('modal-driver-name');
+            const statusSelect = document.getElementById('new_status');
+
+            // Populate the modal fields with the driver's current information
+            document.getElementById('modal-driver-id').value = driverId;
+            driverNameInput.value = driverName;
+            statusSelect.value = currentStatus;
+
+            // Dynamically set the form's action URL using the driver's ID
+            form.action = '/adminmanagedrivers/' + driverId + '/update-status';
+
+            // Display the modal
+            updateStatusModal.style.display = 'flex';
+        };
+        window.closeUpdateStatusModal = function() {
+            updateStatusModal.style.display = 'none';
+        };
+
+        // Logic for the new "Delete" modal
+        const deleteDriverModal = document.getElementById('deleteDriverModal');
+        window.openDeleteDriverModal = function(driverId, driverName) {
+            const form = document.getElementById('deleteDriverForm');
+            const driverNameSpan = document.getElementById('delete-driver-name');
+
+            // Populate the modal fields with the driver's current information
+            document.getElementById('delete-driver-id').value = driverId;
+            driverNameSpan.textContent = driverName;
+
+            // Dynamically set the form's action URL
+            form.action = '/adminmanagedrivers/' + driverId + '/delete';
+
+            // Display the modal
+            deleteDriverModal.style.display = 'flex';
+        };
+        window.closeDeleteDriverModal = function() {
+            deleteDriverModal.style.display = 'none';
+        };
+
+
+        window.onclick = function(event) {
+            if (event.target == addDriverModal) {
+                closeAddDriverModal();
+            }
+            if (event.target == updateStatusModal) {
+                closeUpdateStatusModal();
+            }
+            if (event.target == deleteDriverModal) {
+                closeDeleteDriverModal();
+            }
+        };
+    });
+</script>
+</body>
+</html>

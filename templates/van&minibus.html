@@ -1,0 +1,102 @@
+{% extends "master.html" %}
+{% block title %}vehicles{% endblock title %}  
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Rent vans and minibuses for group travel, events, and cargo. Explore our vehicle categories for the perfect ride.">
+    <meta name="keywords" content="van, minibus, vehicle rental, group travel, cargo, car, bike, scooter">
+    <title>Vans & Minibus</title>
+</head>
+<body class="vanminibus">
+<div class="container">
+    <h1>Vans & Minibus</h1>
+    
+    <h2>Vans</h2>
+    <div class="section">
+        <div class="grid">
+            {% for van in vans %}
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/images/' + van.model + '.png') }}" alt="{{ van.model }} image" height="auto" width="auto">
+                <div class="card-title">{{ van.model }}</div>
+                <div class="hidden-content">
+                    <p>Fuel Type: {{ van.fueltype }}</p>
+                    <p>Price per day: ₹{{ van.priceperday }}</p>
+                    <p>Seats: {{ van.Seats }}</p> 
+                    <p>Features: {{ van.features }}</p>
+                    <p>Availability: {{ van.status }}</p> 
+                    <p>Maximum Rental Time: 7 days</p>
+                </div>
+                <a href="{{ url_for('booking', vehicle_type='Van&Minibus', vehicle_category='Van', vehicle_model=van.model) }}" class="booking-info">
+                  <button class="btn">Book Now</button>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <h2>Minibus</h2>
+    <div class="section">
+        <div class="grid">
+            <!-- Dynamically generate minibus cards from the 'minibuses' list -->
+            {% for minibus in minibuses %}
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/images/' + minibus.model + '.png') }}" alt="{{ minibus.model }} image" height="auto" width="auto">
+                <div class="card-title">{{ minibus.model }}</div>
+                <div class="hidden-content">
+                    <p>Fuel Type: {{ minibus.fueltype }}</p>
+                    <p>Price per day: ₹{{ minibus.priceperday }}</p>
+                    <p>Seats: {{ minibus.Seats }}</p> 
+                    <p>Features: {{ minibus.features }}</p>
+                    <p>Availability: {{ minibus.status }}</p> 
+                    <p>Maximum Rental Time: 7 days</p>
+                </div>
+                <a href="{{ url_for('booking', vehicle_type='Van&Minibus', vehicle_category='Minibus', vehicle_model=minibus.model) }}" class="booking-info">
+                  <button class="btn">Book Now</button>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- The categories section is static and does not need to be changed -->
+    <div class="section categories">
+        <div class="vehicle-categories-section" >
+            <div class="category-container category-header-content">
+                <h1>Explore Our Other Vehicle Categories!</h1>
+                <p>Find the perfect ride for your journey.</p>
+                <div class="category-grid">
+                    <article class="category-card">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-motorcycle fa-icon" aria-hidden="true"></i>
+                        </div>
+                        <h3>Bike and Scooter</h3>
+                        <p>Agile rides for urban exploration and quick commutes.</p>
+                        <a href="bike&scooter"><button class="btn-browse">Browse Now</button></a>
+                    </article>
+                    <article class="category-card">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-car fa-icon" aria-hidden="true"></i>
+                        </div>
+                        <h3>Cars</h3>
+                        <p>Sedans, SUVs, and more for every travel need and group size.</p>
+                        <a href="car"><button class="btn-browse">Browse Now</button></a>
+                    </article>
+                    <article class="category-card">
+                        <div class="icon-wrapper">
+                            <i class="fas fa-shuttle-van fa-icon" aria-hidden="true"></i>
+                        </div>
+                        <h3>Vans and Minibus</h3>
+                        <p>Spacious options for group travel, events, and larger cargo.</p>
+                        <a href="van&minibus"><button class="btn-browse">Browse Now</button></a>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+{% endblock content %}

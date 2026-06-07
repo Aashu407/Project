@@ -1,0 +1,48 @@
+
+{%extends "master.html" %}
+{% block title %}Login{% endblock title %}  
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login</title>
+    <meta name="description" content="Login to your account to access the dashboard and features.">
+    <meta name="keywords" content="login, user, authentication, dashboard, password">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-body"> 
+    <div class="body">
+        <div class="items">
+            <form action="" method="post" class="form-login">
+                <h1>Login</h1>
+                <div class="input">
+                    <input type="text" name="username" placeholder="Username" required>
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <div class="input">
+                    <input type="password" name="password" id="password" placeholder="Password" required>
+                    <i class="bx bx-lock-alt"></i> <i class="fas fa-eye eye-icon" id="togglePassword"></i>
+                </div>
+
+                <div class="remember">
+                    <label>
+                        <input type="checkbox">Remember me
+                    </label>
+                    <a href="forget">Forget Password</a>
+                </div>
+
+                <div>
+                    <a href="checkdashboard"> <button type="submit" class="btwn">Login</button> </a>
+                </div>
+
+                <div class="register">
+                    <p> Don't have an account? </p> <button class="register-button"> <a href="{{ url_for('register') }}" class="register-buton"> Register</a></button>
+                </div>
+            </form>
+    </div>
+    </div>
+</body>
+</html>
+
+{% endblock content %}

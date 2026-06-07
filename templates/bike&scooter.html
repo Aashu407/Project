@@ -1,0 +1,101 @@
+{%extends "master.html" %}
+{% block title %}vehicles{% endblock title %}  
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Rent bikes and scooters for urban exploration and quick commutes. Find the perfect ride for your journey.">
+  <meta name="keywords" content="bike, scooter, rental, urban, commute, vehicles, travel">
+  <title>Bikes and Scooters</title>
+</head>
+<body class="bikescooter-body">
+<div class="container">
+  <div class="section">
+    <h1>Bikes and Scooters</h1>
+  </div>
+
+  <div class="section">
+    <h2>Bikes</h2>
+    <div class="grid">
+      {% for bike in bikes %}
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/images/' + bike.model + '.png') }}" alt="{{ bike.model }} image" height="auto" width="auto">
+                <div class="card-title">{{ bike.model }}</div><br>
+                <div class="hidden-content">
+                    <p>Fuel Type: Petrol</p>
+                    <p>Price per day: ₹{{ bike.priceperday }}</p>
+                    <p>Seats: Maximum 2 person</p>
+                    <p>Availability: {{ bike.status }}</p>
+                    <p>Maximum Rental Time: 7 days</p>
+                </div>
+                <a href="{{ url_for('booking', vehicle_type='Bike&Scooter', vehicle_category='Bike', vehicle_model=bike.model) }}" class="booking-info"><button class="btn">Book Now</button></a>
+            </div>
+            {% endfor %}
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="section">
+    <h2>Scooters</h2>
+    <div class="grid">
+      {% for scooter in scooters %}
+        <div class="card">
+          <img src="{{ url_for('static', filename='images/images/' + scooter.model + '.png') }}" alt="{{ scooter.model }} image" height="auto" width="auto">
+                <div class="card-title">{{ scooter.model }}</div><br>
+                <div class="hidden-content">
+                    <p>Fuel Type: Petrol</p>
+                    <p>Price per day: ₹{{ scooter.priceperday }}</p>
+                    <p>Seats: Maximum 2 person</p>
+                    <p>Availability: {{ scooter.status }}</p>
+                    <p>Maximum Rental Time: 7 days</p>
+                </div>
+                <a href="{{ url_for('booking', vehicle_type='Bike&Scooter', vehicle_category='Scooter', vehicle_model=scooter.model) }}" class="booking-info"><button class="btn">Book Now</button></a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="section categories">
+      <div class="vehicle-categories-section" >
+        <div class="category-container category-header-content">
+            <h1>Explore Our Other Vehicle Categories!</h1>
+            <p>Find the perfect ride for your journey.</p>
+            
+            <div class="category-grid">
+                <article class="category-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-motorcycle fa-icon" aria-hidden="true"></i>
+                    </div>
+                    <h3>Bike and Scooter</h3>
+                    <p>Agile rides for urban exploration and quick commutes.</p>
+                    <a href="bike&scooter"><button class="btn-browse">Browse Now</button></a>
+                </article>
+
+                <article class="category-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-car fa-icon" aria-hidden="true"></i>
+                    </div>
+                    <h3>Cars</h3>
+                    <p>Sedans, SUVs, and more for every travel need and group size.</p>
+                    <a href="car"><button class="btn-browse">Browse Now</button></a>
+                </article>
+
+                <article class="category-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-shuttle-van fa-icon" aria-hidden="true"></i>
+                    </div>
+                    <h3>Vans and Minibus</h3>
+                    <p>Spacious options for group travel, events, and larger cargo.</p>
+                    <a href="van&minibus"><button class="btn-browse">Browse Now</button></a>
+                </article>
+            </div>
+        </div>
+      </div>
+    </div>
+</div>
+</body>
+</html>
+
+{%endblock%}
